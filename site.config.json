@@ -1,0 +1,16 @@
+{
+ "site_name": "山手線一周ウォーク",
+ "site_home_title": "山手線一周ウォーキング完全ガイド｜距離・時間・ルート・トイレ・30区間の歩き方",
+ "site_tagline": "山手線を歩いて一周するための、30区間の歩き方ガイド",
+ "operator": "terasu",
+ "contact_url": "",
+ "default_base_url": "https://yamanote-walk.terasu.jpn.com",
+ "facts_checked_on": "2026-12-14",
+ "google_site_verification": [],
+ "bing_site_verification": [],
+ "ga4_measurement_id": "",
+ "adsense_client": "",
+ "walk_factor": 1.25,
+ "stride_m": 0.7,
+ "weight_kg": 60
+}
