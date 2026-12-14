@@ -40,3 +40,6 @@ jobs:
           path: dist
       - uses: actions/deploy-pages@v4
         id: deploy
+      - name: 検索エンジンに更新を通知（IndexNow）
+        continue-on-error: true
+        run: sleep 30 && python scripts/indexnow.py https://walk.terasu.jpn.com
