@@ -3,6 +3,9 @@ name: 公開
 on:
   push:
     branches: [main]
+    # 数字や日報だけの更新ではサイトを作り直さない
+    paths-ignore:
+      - "ops/**"
   workflow_dispatch:
 
 permissions:

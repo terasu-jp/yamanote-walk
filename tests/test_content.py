@@ -1,0 +1,87 @@
+"""記事の品質チェック。自動生成した記事（auto: yes）が薄い・重複・出典なしのまま公開されるのを防ぐ。
+
+ここで落ちた記事は公開しない。基準をゆるめて通すのではなく、記事を直すか取り下げること。
+"""
+import datetime as dt
+import json
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+MIN_CHARS = 2500      # 本文（タグを除いた文字数）の下限
+MIN_H2 = 3            # 見出しの数の下限
+MIN_SOURCES = 2       # 出典の数の下限
+MAX_SIMILARITY = 0.35  # ほかの記事との文字3-gramの重なり（Jaccard）の上限
+REQUIRED = ["slug", "nav", "title", "h1", "description", "category", "published", "checked", "sources"]
+
+
+def text_of(html):
+    return "".join(re.sub(r"<[^>]+>", "", html).split())
+
+
+def grams(s, n=3):
+    return {s[i:i + n] for i in range(len(s) - n + 1)}
+
+
+def load():
+    arts = []
+    for f in sorted((ROOT / "content").glob("*.html")):
+        head, body = f.read_text(encoding="utf-8").split("\n---\n", 1)
+        meta = dict(line.split(": ", 1) for line in head.strip().splitlines())
+        arts.append((f.name, meta, body))
+    return arts
+
+
+class ContentTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.arts = load()
+        cls.cats = {c["slug"] for c in json.loads((ROOT / "data" / "categories.json").read_text(encoding="utf-8"))}
+        cls.auto = [a for a in cls.arts if a[1].get("auto") == "yes"]
+
+    def test_unique_slug_title_description(self):
+        for key in ("slug", "title", "description"):
+            vals = [m.get(key) for _, m, _ in self.arts]
+            dup = {v for v in vals if vals.count(v) > 1}
+            self.assertEqual(dup, set(), key)
+
+    def test_slug_format(self):
+        for name, m, _ in self.arts:
+            self.assertRegex(m["slug"], r"^[a-z0-9]+(-[a-z0-9]+)*$", name)
+
+    def test_category_exists(self):
+        for name, m, _ in self.arts:
+            self.assertIn(m.get("category", "yamanote"), self.cats, name)
+
+    def test_auto_articles(self):
+        today = dt.date.today() + dt.timedelta(days=1)
+        for name, m, body in self.auto:
+            with self.subTest(name):
+                for k in REQUIRED:
+                    self.assertTrue(m.get(k), f"{name}: {k} がない")
+                self.assertLessEqual(dt.date.fromisoformat(m["checked"]), today)
+                self.assertTrue(20 <= len(m["title"]) <= 60, f"title の長さ {len(m['title'])}")
+                self.assertTrue(60 <= len(m["description"]) <= 160, f"description の長さ {len(m['description'])}")
+                self.assertGreaterEqual(len(text_of(body)), MIN_CHARS)
+                self.assertGreaterEqual(body.count("<h2"), MIN_H2)
+                srcs = [x for x in m["sources"].split(";;") if "|" in x]
+                self.assertGreaterEqual(len(srcs), MIN_SOURCES)
+                for x in srcs:
+                    self.assertRegex(x.split("|", 1)[1].strip(), r"^https://")
+                for bad in ("{{", "TODO", "lorem", "〇〇", "XX"):
+                    self.assertNotIn(bad, body)
+
+    def test_not_too_similar(self):
+        g = {name: grams(text_of(body)) for name, _, body in self.arts}
+        for name, _, _ in self.auto:
+            for other in g:
+                if other == name:
+                    continue
+                a, b = g[name], g[other]
+                sim = len(a & b) / max(1, len(a | b))
+                self.assertLess(sim, MAX_SIMILARITY, f"{name} と {other} が似すぎ ({sim:.2f})")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -55,6 +55,8 @@ class Site:
         self.total_km = round(sum(s["km_next"] for s in self.st), 1)
         self.today = dt.datetime.now(JST).date()
         self.pages = []
+        self.cats = json.loads((ROOT / "data" / "categories.json").read_text(encoding="utf-8"))
+        self.cat = {c["slug"]: c for c in self.cats}
         self.articles = self.load_articles()
         self.art = {a["slug"]: a for a in self.articles}
 
@@ -78,9 +80,22 @@ class Site:
             head, body = f.read_text(encoding="utf-8").split("\n---\n", 1)
             meta = dict(line.split(": ", 1) for line in head.strip().splitlines())
             meta["body"] = body
-            meta["order"] = int(meta.get("order", 50))
+            meta["order"] = int(meta.get("order", 40))
+            meta.setdefault("category", "yamanote")
+            meta.setdefault("checked", self.cfg["facts_checked_on"])
+            meta.setdefault("published", meta["checked"])
+            meta["sources_list"] = [tuple(x.strip() for x in src.split("|", 1))
+                                    for src in meta.get("sources", "").split(";;") if "|" in src]
             arts.append(meta)
-        return sorted(arts, key=lambda a: a["order"])
+        return sorted(arts, key=lambda a: (a["order"], a["published"], a["slug"]))
+
+    def guides(self, category=None):
+        """ガイド記事（about/privacy を除く）。category を指定するとそのカテゴリだけ"""
+        return [a for a in self.articles if a["order"] < 50 and (category is None or a["category"] == category)]
+
+    def latest(self, n, exclude_category=None):
+        arts = [a for a in self.guides() if a["category"] != exclude_category]
+        return sorted(arts, key=lambda a: (a["published"], a["slug"]), reverse=True)[:n]
 
     # ---------- 共通部品 ----------
     def url(self, path):
@@ -217,11 +232,19 @@ class Site:
         if path != "/404.html":
             self.pages.append((path, lastmod or self.cfg["facts_checked_on"], index))
 
-    def guide_cards(self, exclude=None):
+    def guide_cards(self, exclude=None, category="yamanote", arts=None, limit=None):
+        arts = [a for a in (arts if arts is not None else self.guides(category)) if a["slug"] != exclude][:limit]
         cards = "".join(
             f'<a class="card" href="{self.url("/" + a["slug"] + "/")}"><strong>{esc(a["nav"])}</strong>'
             f'<span>{esc(a["description"])}</span></a>'
-            for a in self.articles if a["order"] < 50 and a["slug"] != exclude)
+            for a in arts)
+        return f'<div class="cards">{cards}</div>'
+
+    def cat_cards(self):
+        cards = "".join(
+            f'<a class="card" href="{self.url("/c/" + c["slug"] + "/")}"><strong>{esc(c["name"])}</strong>'
+            f'<span>{esc(c["description"])}</span></a>'
+            for c in self.cats if self.guides(c["slug"]))
         return f'<div class="cards">{cards}</div>'
 
     def seg_list(self, current=None):
@@ -278,6 +301,16 @@ class Site:
 <section>
 <h2>歩く前に読みたいガイド</h2>
 {self.guide_cards()}
+</section>
+"""
+        new = self.latest(8, exclude_category="yamanote")
+        if new:
+            body += f"""
+<section>
+<h2>新着の散歩・ウォーキングコース</h2>
+{self.guide_cards(arts=new)}
+<h2>テーマから探す</h2>
+{self.cat_cards()}
 </section>
 """
         ld = json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": self.cfg["site_name"],
@@ -394,12 +427,19 @@ class Site:
             if "{{plans}}" in body:
                 body = body.replace("{{plans}}", self.plans_html())
             is_guide = a["order"] < 50
-            meta = f'<p class="meta">内容の確認日：{jdate(self.cfg["facts_checked_on"])}</p>' if is_guide else ""
-            extra = f'<h2>あわせて読みたい</h2>{self.guide_cards(exclude=a["slug"])}' if is_guide else ""
+            cat = self.cat[a["category"]]
+            meta = f'<p class="meta">内容の確認日：{jdate(a["checked"])}</p>' if is_guide else ""
+            extra = ""
+            if a["sources_list"]:
+                lis = "".join(f'<li><a href="{esc(u)}" rel="noopener">{esc(t)}</a></li>' for t, u in a["sources_list"])
+                extra += f'<h2>参考にした情報</h2><ul class="sources small">{lis}</ul><p class="small">いずれも{jdate(a["checked"])}に確認した内容です。</p>'
+            if is_guide:
+                extra += (f'<h2>あわせて読みたい</h2>{self.guide_cards(exclude=a["slug"], category=a["category"], limit=8)}'
+                          f'<p><a href="{self.url("/c/" + cat["slug"] + "/")}">{esc(cat["name"])}の記事をすべて見る</a></p>')
             lds = []
             if is_guide:
                 lds.append({"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["description"],
-                            "inLanguage": "ja", "datePublished": self.cfg["facts_checked_on"], "dateModified": self.cfg["facts_checked_on"],
+                            "inLanguage": "ja", "datePublished": a["published"], "dateModified": a["checked"],
                             "image": f"{self.base_url}/og.png", "mainEntityOfPage": f'{self.base_url}/{a["slug"]}/',
                             "author": {"@type": "Organization", "name": self.cfg["operator"]},
                             "publisher": {"@type": "Organization", "name": self.cfg["operator"]}})
@@ -411,7 +451,18 @@ class Site:
             ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
             self.page(f'/{a["slug"]}/', a["title"], a["description"],
                       f'<article><h1>{esc(a.get("h1", a["title"]))}</h1>{meta}{body}{extra}</article>{ld}',
-                      crumbs=[(a["nav"], f'/{a["slug"]}/')])
+                      crumbs=([(cat["name"], f'/c/{cat["slug"]}/')] if is_guide and cat["slug"] != "yamanote" else [])
+                      + [(a["nav"], f'/{a["slug"]}/')], lastmod=a["checked"] if is_guide else None)
+
+    def build_categories(self):
+        for c in self.cats:
+            arts = sorted(self.guides(c["slug"]), key=lambda a: (a["order"], a["published"]))
+            if not arts:
+                continue
+            body = (f'<h1>{esc(c["name"])}</h1><p class="lead">{esc(c["intro"])}</p>'
+                    f'{self.guide_cards(arts=arts)}<h2>ほかのテーマ</h2>{self.cat_cards()}')
+            self.page(f'/c/{c["slug"]}/', c["title"], c["description"], body,
+                      crumbs=[(c["name"], f'/c/{c["slug"]}/')], lastmod=max(a["checked"] for a in arts))
 
     def plans_html(self):
         out = []
@@ -461,7 +512,8 @@ class Site:
     def build_sitemaps(self):
         lis = "".join(f'<li><a href="{self.url(p)}">{esc(p)}</a></li>' for p, _, idx in self.pages if idx)
         self.page("/sitemap/", "サイトマップ", "山手線一周ウォークの全ページの一覧です。",
-                  f"<h1>サイトマップ</h1><h2>30区間ガイド</h2>{self.seg_list()}<h2>ガイド</h2>{self.guide_cards()}",
+                  f"<h1>サイトマップ</h1><h2>30区間ガイド</h2>{self.seg_list()}"
+                  + "".join(f'<h2>{esc(c["name"])}</h2>{self.guide_cards(category=c["slug"])}' for c in self.cats if self.guides(c["slug"])),
                   crumbs=[("サイトマップ", "/sitemap/")])
         urls = "".join(f"<url><loc>{esc(self.base_url + p)}</loc><lastmod>{lm}</lastmod></url>"
                        for p, lm, idx in self.pages if idx)
@@ -492,6 +544,7 @@ class Site:
         self.build_kukan_index()
         self.build_segments()
         self.build_articles()
+        self.build_categories()
         self.build_checker()
         self.build_404()
         self.build_sitemaps()

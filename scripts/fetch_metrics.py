@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Search Console と GA4 の数字を取ってきて ops/data/ に保存する（GitHub Actions から毎日実行）。
+
+環境変数:
+  GOOGLE_SA_KEY   サービスアカウントの JSON 鍵（中身そのもの）
+  GSC_SITE_URL    例 https://walk.terasu.jpn.com/
+  GA4_PROPERTY_ID 例 123456789（未設定なら GA4 は取らない）
+
+出力:
+  ops/data/gsc-28d.json   直近28日の 検索語×ページ（表示回数・クリック・順位）
+  ops/data/gsc-pages.json 直近28日のページ別合計
+  ops/data/ga4-28d.json   直近28日のページ別PV
+  ops/data/history.csv    日別の合計（1日1行、追記）
+"""
+import csv
+import datetime as dt
+import json
+import os
+import sys
+from pathlib import Path
+from urllib.parse import quote
+
+from google.oauth2 import service_account
+from google.auth.transport.requests import AuthorizedSession
+
+OUT = Path(__file__).resolve().parent.parent / "ops" / "data"
+SCOPES = ["https://www.googleapis.com/auth/webmasters.readonly",
+          "https://www.googleapis.com/auth/analytics.readonly"]
+
+
+def session():
+    key = os.environ.get("GOOGLE_SA_KEY", "").strip()
+    if not key:
+        sys.exit("GOOGLE_SA_KEY が未設定なので取得をとばします")
+    cred = service_account.Credentials.from_service_account_info(json.loads(key), scopes=SCOPES)
+    return AuthorizedSession(cred)
+
+
+def gsc(s, site, start, end, dims, limit=25000):
+    url = f"https://searchconsole.googleapis.com/webmasters/v3/sites/{quote(site, safe='')}/searchAnalytics/query"
+    r = s.post(url, json={"startDate": str(start), "endDate": str(end), "dimensions": dims, "rowLimit": limit})
+    r.raise_for_status()
+    return [dict(zip(dims, row["keys"]), clicks=row["clicks"], impressions=row["impressions"],
+                 ctr=round(row["ctr"], 4), position=round(row["position"], 1)) for row in r.json().get("rows", [])]
+
+
+def ga4(s, prop, start, end, dims, metrics):
+    url = f"https://analyticsdata.googleapis.com/v1beta/properties/{prop}:runReport"
+    r = s.post(url, json={"dateRanges": [{"startDate": str(start), "endDate": str(end)}],
+                          "dimensions": [{"name": d} for d in dims], "metrics": [{"name": m} for m in metrics],
+                          "limit": 10000})
+    r.raise_for_status()
+    rows = []
+    for row in r.json().get("rows", []):
+        d = {k: v["value"] for k, v in zip(dims, row["dimensionValues"])}
+        d.update({k: int(float(v["value"])) for k, v in zip(metrics, row["metricValues"])})
+        rows.append(d)
+    return rows
+
+
+def main():
+    s = session()
+    OUT.mkdir(parents=True, exist_ok=True)
+    today = dt.date.today()
+    end = today - dt.timedelta(days=2)          # Search Console は2〜3日遅れ
+    start = end - dt.timedelta(days=27)
+    site = os.environ.get("GSC_SITE_URL", "https://walk.terasu.jpn.com/")
+    summary = {"fetched_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+               "gsc_range": [str(start), str(end)]}
+
+    rows = gsc(s, site, start, end, ["query", "page"])
+    (OUT / "gsc-28d.json").write_text(json.dumps({**summary, "rows": rows}, ensure_ascii=False, indent=0), encoding="utf-8")
+    pages = gsc(s, site, start, end, ["page"])
+    (OUT / "gsc-pages.json").write_text(json.dumps({**summary, "rows": pages}, ensure_ascii=False, indent=0), encoding="utf-8")
+    by_day = gsc(s, site, start, end, ["date"])
+
+    prop = os.environ.get("GA4_PROPERTY_ID", "").strip()
+    ga_day = {}
+    if prop:
+        y = today - dt.timedelta(days=1)
+        g = ga4(s, prop, y - dt.timedelta(days=27), y, ["pagePath"], ["screenPageViews", "activeUsers"])
+        (OUT / "ga4-28d.json").write_text(json.dumps({**summary, "ga4_range": [str(y - dt.timedelta(days=27)), str(y)], "rows": g},
+                                                     ensure_ascii=False, indent=0), encoding="utf-8")
+        for r in ga4(s, prop, y - dt.timedelta(days=27), y, ["date"], ["screenPageViews", "activeUsers"]):
+            ga_day[f'{r["date"][:4]}-{r["date"][4:6]}-{r["date"][6:]}'] = r
+
+    hist = OUT / "history.csv"
+    old = {}
+    if hist.exists():
+        with hist.open(encoding="utf-8") as f:
+            old = {r["date"]: r for r in csv.DictReader(f)}
+    for r in by_day:
+        old.setdefault(r["date"], {"date": r["date"]}).update(gsc_clicks=r["clicks"], gsc_impressions=r["impressions"],
+                                                              gsc_position=r["position"])
+    for d, r in ga_day.items():
+        old.setdefault(d, {"date": d}).update(pv=r["screenPageViews"], users=r["activeUsers"])
+    cols = ["date", "pv", "users", "gsc_clicks", "gsc_impressions", "gsc_position"]
+    with hist.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols)
+        w.writeheader()
+        for d in sorted(old):
+            w.writerow({c: old[d].get(c, "") for c in cols})
+    print(f"GSC {len(rows)} 行, ページ {len(pages)}, GA4 {'あり' if prop else 'なし'}")
+
+
+if __name__ == "__main__":
+    main()
