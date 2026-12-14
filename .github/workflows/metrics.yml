@@ -27,7 +27,7 @@ jobs:
         env:
           GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
           GSC_SITE_URL: https://walk.terasu.jpn.com/
-          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+          GA4_PROPERTY_ID: "569625404"
         run: |
           if [ -z "$GOOGLE_SA_KEY" ]; then echo "GOOGLE_SA_KEY が未設定なのでとばします"; exit 0; fi
           python scripts/fetch_metrics.py
