@@ -16,6 +16,8 @@ import shutil
 from pathlib import Path
 from urllib.parse import quote, urlparse
 
+import walkmap
+
 ROOT = Path(__file__).parent
 DIST = ROOT / "dist"
 JST = dt.timezone(dt.timedelta(hours=9))
@@ -278,6 +280,7 @@ class Site:
 <p class="cta"><a class="btn" href="{self.url('/kukan/')}">30区間ガイドを見る</a><a class="btn ghost" href="{self.url('/checker/')}">進捗チェッカーを使う</a></p>
 </div>
 <figure class="hero-map">{self.map_svg(links=True, size=400)}<figcaption>駅名を押すと、その駅から次の駅までの歩き方を開きます（内回り）。</figcaption></figure>
+{self.loop_map_fig()}
 </section>
 
 <section>
@@ -334,6 +337,55 @@ class Site:
                   "山手線の全30区間について、駅から次の駅まで歩いたときの距離と時間、ルート、注意点、寄り道スポット、休憩場所をまとめた一覧です。",
                   body, crumbs=[("30区間ガイド", "/kukan/")])
 
+    def loop_map_fig(self):
+        svg = walkmap.render_loop(self.st)
+        if not svg:
+            return ""
+        (DIST / "maps").mkdir(exist_ok=True)
+        (DIST / "maps" / "yamanote-loop.svg").write_text(svg, encoding="utf-8")
+        m = re.search(r'viewBox="0 0 (\d+) (\d+)"', svg)
+        img = (f'<img class="walkmap" src="{self.url("/maps/yamanote-loop.svg")}" width="{m.group(1)}" height="{m.group(2)}" '
+               'alt="山手線一周の歩くルートの地図" loading="lazy" decoding="async">')
+        return (f'<figure class="walkmap-fig">{img}<figcaption>実際の歩く道のりでつないだ山手線一周のルート'
+                f'（駅のあいだの道のりは各区間ページの地図と同じです）</figcaption></figure>')
+
+    def kukan_map(self, a, b):
+        fig = walkmap.figure(f"kukan-{a['slug']}-{b['slug']}",
+                             [{"name": a["name"] + "駅", "lat": a["lat"], "lng": a["lng"]},
+                              {"name": b["name"] + "駅", "lat": b["lat"], "lng": b["lng"]}],
+                             f"{a['name']}駅から{b['name']}駅までの歩くルートの一例", label_pins=True, show_list=False)
+        return f"<h2>歩くルートの地図</h2>{fig}" if fig else ""
+
+    def article_map(self, slug):
+        f = ROOT / "data" / "walks" / f"{slug}.json"
+        if not f.exists():
+            return ""
+        w = json.loads(f.read_text(encoding="utf-8"))
+        return walkmap.figure(slug, w["waypoints"], w.get("caption", "コースの地図"))
+
+    def add_photos(self, slug, body):
+        """data/photos/{slug}.json の写真を、指定の見出し（at）のすぐあとに入れる。"""
+        f = ROOT / "data" / "photos" / f"{slug}.json"
+        mf = ROOT / "data" / "photos" / "_meta.json"
+        if not f.exists() or not mf.exists():
+            return body
+        meta = json.loads(mf.read_text(encoding="utf-8"))
+        for ph in json.loads(f.read_text(encoding="utf-8")):
+            m = meta.get(ph["file"])
+            if not m or not m.get("ok") or not m.get("thumb"):
+                continue
+            credit = f'写真: {esc(m["artist"] or "不明")} / <a href="{esc(m["page"])}" rel="noopener">Wikimedia Commons</a>'
+            credit += (f'（<a href="{esc(m["license_url"])}" rel="noopener license">{esc(m["license"])}</a>）'
+                       if m.get("license_url") else f'（{esc(m["license"])}）')
+            fig = (f'<figure class="photo"><img src="{esc(m["thumb"].split("?")[0])}" width="{m["w"]}" height="{m["h"]}" '
+                   f'alt="{esc(ph["caption"])}" loading="lazy" decoding="async">'
+                   f'<figcaption>{esc(ph["caption"])}<span class="credit">{credit}</span></figcaption></figure>')
+            pat = re.compile(r"<h[23][^>]*>" + re.escape(ph["at"]) + r"</h[23]>")
+            mt = pat.search(body)
+            if mt:
+                body = body[:mt.end()] + fig + body[mt.end():]
+        return body
+
     def build_segments(self):
         for i in range(self.n):
             g = self.seg(i)
@@ -387,6 +439,7 @@ class Site:
 </div>
 <figure>{self.map_svg(highlight=i)}<figcaption>{esc(a['name'])}〜{esc(b['name'])}の位置</figcaption></figure>
 </div>
+{self.kukan_map(a, b)}
 <h2>寄り道スポット</h2>
 <ul>{detours}</ul>
 <h2>トイレ・休憩</h2>
@@ -424,6 +477,14 @@ class Site:
             body = (a["body"].replace("{{base}}", self.base).replace("{{operator}}", esc(self.cfg["operator"]))
                     .replace("{{contact}}", contact).replace("{{total_km}}", str(self.total_km))
                     .replace("{{seglist}}", self.seg_list()).replace("{{map}}", self.map_svg(links=True)))
+            if "{{loopmap}}" in body:
+                body = body.replace("{{loopmap}}", self.loop_map_fig())
+            body = self.add_photos(a["slug"], body)
+            amap = self.article_map(a["slug"])
+            if amap:
+                # 冒頭の要約（lead）のすぐあとに地図を入れる
+                m = re.search(r"</p>", body)
+                body = body[:m.end()] + amap + body[m.end():] if m else amap + body
             if "{{plans}}" in body:
                 body = body.replace("{{plans}}", self.plans_html())
             is_guide = a["order"] < 50
