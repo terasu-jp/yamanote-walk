@@ -27,16 +27,28 @@ OVERPASS = "https://overpass-api.de/api/interpreter"
 CTX_VERSION = 1  # 背景の描き方（取る地物）を変えたら上げる
 
 
+LOG = []
+T0 = time.time()
+BUDGET = 20 * 60  # 1回の実行で使う時間の上限（秒）。残りは次の実行で取る
+
+
+def log(msg):
+    line = f"[{time.time() - T0:6.0f}s] {msg}"
+    print(line, flush=True)
+    LOG.append(line)
+    (OUT / "_log.txt").write_text("\n".join(LOG) + "\n", encoding="utf-8")
+
+
 def get_json(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ja"})
-    for attempt in range(4):
+    for attempt in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with urllib.request.urlopen(req, timeout=30) as r:
                 return json.load(r)
         except Exception as e:  # noqa: BLE001 ネットワークの一時的な失敗はやり直す
-            if attempt == 3:
+            if attempt == 2:
                 raise
-            print("retry", url[:80], e, file=sys.stderr)
+            log(f"retry {url[:70]} {e}")
             time.sleep(3 * (attempt + 1))
 
 
@@ -87,15 +99,15 @@ def fetch_context(line):
 out geom;"""
     data = urllib.parse.urlencode({"data": q}).encode()
     req = urllib.request.Request(OVERPASS, data=data, headers={"User-Agent": UA})
-    for attempt in range(4):
+    for attempt in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=100) as r:
                 els = json.load(r)["elements"]
             break
         except Exception as ex:  # noqa: BLE001
-            if attempt == 3:
+            if attempt == 2:
                 raise
-            print("overpass retry", ex, file=sys.stderr)
+            log(f"overpass retry {ex}")
             time.sleep(10 * (attempt + 1))
     ctx = {"bbox": [round(s, 5), round(w, 5), round(n, 5), round(e, 5)],
            "water": [], "river": [], "green": [], "rail": [], "road": [], "road_major": []}
@@ -156,7 +168,8 @@ def route_points(w):
 
 
 def walk_hash(w):
-    return hashlib.sha1(json.dumps(w, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
+    core = {k: w.get(k) for k in ("waypoints", "via", "loop")}  # 説明文やキャプションの変更では取り直さない
+    return hashlib.sha1(json.dumps(core, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
 
 
 def main():
@@ -169,12 +182,24 @@ def main():
             old = json.loads(f.read_text(encoding="utf-8"))
             if old.get("hash") == h and old.get("ctx_version") == CTX_VERSION:
                 continue
+        if time.time() - T0 > BUDGET:
+            log("time budget reached; the rest will be fetched next run")
+            break
+        try:
+            fetch_one(key, w, h, f)
+            changed += 1
+        except Exception as e:  # noqa: BLE001 1本の失敗で全体を止めない
+            log(f"{key}: failed {e}")
+    log(f"updated {changed} routes")
+
+
+def fetch_one(key, w, h, f):
+    if True:
         pts = route_points(w)
         coords = ";".join(f"{p['lng']:.6f},{p['lat']:.6f}" for p in pts)
         r = get_json(ROUTER + coords + "?overview=full&geometries=geojson&steps=true")
         if r.get("code") != "Ok":
-            print("route failed", key, r.get("code"), file=sys.stderr)
-            continue
+            raise RuntimeError(f"route code {r.get('code')}")
         rt = r["routes"][0]
         line = [(round(lat, 5), round(lng, 5)) for lng, lat in rt["geometry"]["coordinates"]]
         line = simplify(line, 0.00003)
@@ -199,10 +224,8 @@ def main():
                 "streets": streets, "waypoint_check": check,
                 "source": "OpenStreetMap contributors (ODbL) / FOSSGIS OSRM foot routing"}
         f.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-        changed += 1
-        print(f"{key}: {data['distance_m']} m, {len(line)} pts")
+        log(f"{key}: {data['distance_m']} m, {len(line)} pts")
         time.sleep(1)
-    print(f"updated {changed} routes")
 
 
 if __name__ == "__main__":

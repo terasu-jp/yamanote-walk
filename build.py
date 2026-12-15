@@ -16,6 +16,8 @@ import shutil
 from pathlib import Path
 from urllib.parse import quote, urlparse
 
+import walkmap
+
 ROOT = Path(__file__).parent
 DIST = ROOT / "dist"
 JST = dt.timezone(dt.timedelta(hours=9))
@@ -334,6 +336,20 @@ class Site:
                   "山手線の全30区間について、駅から次の駅まで歩いたときの距離と時間、ルート、注意点、寄り道スポット、休憩場所をまとめた一覧です。",
                   body, crumbs=[("30区間ガイド", "/kukan/")])
 
+    def kukan_map(self, a, b):
+        fig = walkmap.figure(f"kukan-{a['slug']}-{b['slug']}",
+                             [{"name": a["name"] + "駅", "lat": a["lat"], "lng": a["lng"]},
+                              {"name": b["name"] + "駅", "lat": b["lat"], "lng": b["lng"]}],
+                             f"{a['name']}駅から{b['name']}駅までの歩くルートの一例", label_pins=True, show_list=False)
+        return f"<h2>歩くルートの地図</h2>{fig}" if fig else ""
+
+    def article_map(self, slug):
+        f = ROOT / "data" / "walks" / f"{slug}.json"
+        if not f.exists():
+            return ""
+        w = json.loads(f.read_text(encoding="utf-8"))
+        return walkmap.figure(slug, w["waypoints"], w.get("caption", "コースの地図"))
+
     def build_segments(self):
         for i in range(self.n):
             g = self.seg(i)
@@ -387,6 +403,7 @@ class Site:
 </div>
 <figure>{self.map_svg(highlight=i)}<figcaption>{esc(a['name'])}〜{esc(b['name'])}の位置</figcaption></figure>
 </div>
+{self.kukan_map(a, b)}
 <h2>寄り道スポット</h2>
 <ul>{detours}</ul>
 <h2>トイレ・休憩</h2>
@@ -424,6 +441,11 @@ class Site:
             body = (a["body"].replace("{{base}}", self.base).replace("{{operator}}", esc(self.cfg["operator"]))
                     .replace("{{contact}}", contact).replace("{{total_km}}", str(self.total_km))
                     .replace("{{seglist}}", self.seg_list()).replace("{{map}}", self.map_svg(links=True)))
+            amap = self.article_map(a["slug"])
+            if amap:
+                # 冒頭の要約（lead）のすぐあとに地図を入れる
+                m = re.search(r"</p>", body)
+                body = body[:m.end()] + amap + body[m.end():] if m else amap + body
             if "{{plans}}" in body:
                 body = body.replace("{{plans}}", self.plans_html())
             is_guide = a["order"] < 50
