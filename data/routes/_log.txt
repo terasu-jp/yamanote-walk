@@ -1,8 +1,2 @@
-[    12s] overpass retry overpass-api.de HTTP Error 502: Bad Gateway
-[    21s] overpass retry overpass.private.coffee Expecting value: line 1 column 1 (char 0)
-[    39s] overpass retry maps.mail.ru HTTP Error 504: Gateway Time-out
-[    63s] overpass retry overpass-api.de HTTP Error 502: Bad Gateway
-[    96s] overpass retry overpass.private.coffee Expecting value: line 1 column 1 (char 0)
-[   137s] kokyo-isshu: failed HTTP Error 504: Gateway Time-out
-[   183s] marunouchi-illumination: 1941 m, 22 pts
-[   184s] updated 1 routes
+[    58s] kokyo-isshu: 5385 m, 74 pts
+[    59s] updated 1 routes
