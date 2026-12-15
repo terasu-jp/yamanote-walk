@@ -8,6 +8,8 @@ on:
     branches-ignore: [main]
     paths:
       - "data/walks/**"
+      - "data/photos/**"
+      - "scripts/fetch_photos.py"
       - "data/stations.json"
       - "scripts/fetch_routes.py"
   workflow_dispatch:
@@ -31,12 +33,17 @@ jobs:
       - name: ルートを取る
         timeout-minutes: 25
         run: python scripts/fetch_routes.py
+      - name: 写真の情報を取る
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python scripts/fetch_photos.py
       - name: 保存
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/routes
+          git add data/routes data/photos
           git diff --cached --quiet && exit 0
           git commit -m "歩くルートを更新"
           git push

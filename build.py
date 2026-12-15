@@ -350,6 +350,29 @@ class Site:
         w = json.loads(f.read_text(encoding="utf-8"))
         return walkmap.figure(slug, w["waypoints"], w.get("caption", "コースの地図"))
 
+    def add_photos(self, slug, body):
+        """data/photos/{slug}.json の写真を、指定の見出し（at）のすぐあとに入れる。"""
+        f = ROOT / "data" / "photos" / f"{slug}.json"
+        mf = ROOT / "data" / "photos" / "_meta.json"
+        if not f.exists() or not mf.exists():
+            return body
+        meta = json.loads(mf.read_text(encoding="utf-8"))
+        for ph in json.loads(f.read_text(encoding="utf-8")):
+            m = meta.get(ph["file"])
+            if not m or not m.get("ok") or not m.get("thumb"):
+                continue
+            credit = f'写真: {esc(m["artist"] or "不明")} / <a href="{esc(m["page"])}" rel="noopener">Wikimedia Commons</a>'
+            credit += (f'（<a href="{esc(m["license_url"])}" rel="noopener license">{esc(m["license"])}</a>）'
+                       if m.get("license_url") else f'（{esc(m["license"])}）')
+            fig = (f'<figure class="photo"><img src="{esc(m["thumb"])}" width="{m["w"]}" height="{m["h"]}" '
+                   f'alt="{esc(ph["caption"])}" loading="lazy" decoding="async">'
+                   f'<figcaption>{esc(ph["caption"])}<span class="credit">{credit}</span></figcaption></figure>')
+            pat = re.compile(r"<h[23][^>]*>" + re.escape(ph["at"]) + r"</h[23]>")
+            mt = pat.search(body)
+            if mt:
+                body = body[:mt.end()] + fig + body[mt.end():]
+        return body
+
     def build_segments(self):
         for i in range(self.n):
             g = self.seg(i)
@@ -441,6 +464,7 @@ class Site:
             body = (a["body"].replace("{{base}}", self.base).replace("{{operator}}", esc(self.cfg["operator"]))
                     .replace("{{contact}}", contact).replace("{{total_km}}", str(self.total_km))
                     .replace("{{seglist}}", self.seg_list()).replace("{{map}}", self.map_svg(links=True)))
+            body = self.add_photos(a["slug"], body)
             amap = self.article_map(a["slug"])
             if amap:
                 # 冒頭の要約（lead）のすぐあとに地図を入れる
