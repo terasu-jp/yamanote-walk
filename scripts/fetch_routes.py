@@ -64,11 +64,14 @@ def simplify(pts, tol):
         a, b = stack.pop()
         (y1, x1), (y2, x2) = pts[a], pts[b]
         dx, dy = x2 - x1, y2 - y1
-        n = math.hypot(dx, dy) or 1e-12
+        n = math.hypot(dx, dy)
         best, idx = 0, None
         for i in range(a + 1, b):
             y, x = pts[i]
-            d = abs(dy * x - dx * y + x2 * y1 - y2 * x1) / n
+            if n == 0:  # 一周コースなど、両端が同じ点のときは点からの距離で測る
+                d = math.hypot(x - x1, y - y1)
+            else:
+                d = abs(dy * x - dx * y + x2 * y1 - y2 * x1) / n
             if d > best:
                 best, idx = d, i
         if idx is not None and best > tol:
