@@ -1,0 +1,41 @@
+name: 数字の取得
+
+# 毎日 JST 4:40 ごろに Search Console と GA4 の数字を取って ops/data/ に保存する。
+# Claude の日次運用はこのデータを読んで、その日に作るページを決める。
+on:
+  schedule:
+    - cron: "40 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: metrics
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install google-auth requests
+      - name: 取得
+        env:
+          GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
+          GSC_SITE_URL: https://walk.terasu.jpn.com/
+          GA4_PROPERTY_ID: "569625404"
+        run: |
+          if [ -z "$GOOGLE_SA_KEY" ]; then echo "GOOGLE_SA_KEY が未設定なのでとばします"; exit 0; fi
+          python scripts/fetch_metrics.py
+      - name: 保存
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ops/data
+          git diff --cached --quiet && exit 0
+          git commit -m "数字を更新 $(date -u +%F)"
+          git push

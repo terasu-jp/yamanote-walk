@@ -1,0 +1,43 @@
+name: 日次更新の自動公開
+
+# 村山さんの決定（2026-12-14）: 日次更新はテストに合格したら人のレビューなしで公開する。
+# Claude の日次運用は daily/YYYY-MM-DD ブランチに push して PR を作るだけ。
+# ここで品質チェック（テスト）が通ったら自動でマージし、公開ワークフローを起動する。
+# テストに落ちた PR はマージせずに残す（翌日の運用で直す）。
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: automerge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  merge:
+    if: startsWith(github.head_ref, 'daily/') && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 品質チェック
+        run: python -m unittest discover -s tests -v
+      - name: 守るファイルが残っているか
+        run: test -f static/googlee14cb1203db343fc.html
+      - name: マージして公開
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr merge "$PR" --squash --delete-branch --repo "$GITHUB_REPOSITORY"
+          # GITHUB_TOKEN でのマージは push イベントを起こさないので、公開を手動で起動する
+          gh workflow run deploy.yml --ref main --repo "$GITHUB_REPOSITORY"
