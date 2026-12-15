@@ -1,0 +1,39 @@
+name: 歩くルートを作る
+
+# 地図に描く道のり（data/routes/）を作って、同じブランチに commit する。
+# 作業用のコンテナからは地図サービスに届かないため、ここで取る。
+# GITHUB_TOKEN での push は別のワークフローを起動しないので、無限ループにはならない。
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - "data/walks/**"
+      - "data/stations.json"
+      - "scripts/fetch_routes.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: routes-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  routes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: ルートを取る
+        run: python scripts/fetch_routes.py
+      - name: 保存
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/routes
+          git diff --cached --quiet && exit 0
+          git commit -m "歩くルートを更新"
+          git push
