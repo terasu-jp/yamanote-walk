@@ -249,6 +249,11 @@ class Site:
             for c in self.cats if self.guides(c["slug"]))
         return f'<div class="cards">{cards}</div>'
 
+    def station_picker(self):
+        chips = "".join(f'<li{" class=\"wide\"" if len(self.seg(i)["a"]["name"]) > 5 else ""}><a href="{self.url(self.seg(i)["path"])}">{esc(self.seg(i)["a"]["name"])}</a></li>' for i in range(self.n))
+        return ('<nav class="stpick" aria-label="駅から探す"><p class="stpick-h">駅から歩き方を探す</p>'
+                f'<ul>{chips}</ul><p class="small">駅を押すと、その駅から次の駅（内回り）までの地図と歩き方を開きます。</p></nav>')
+
     def seg_list(self, current=None):
         lis = []
         for i in range(self.n):
@@ -271,16 +276,9 @@ class Site:
 <div>
 <h1>山手線一周<br>ウォーキング<br>完全ガイド</h1>
 <p class="lead">山手線の30駅を、線路に沿って歩いて一周するためのガイドです。距離と時間の目安、迷いやすい所、トイレと休憩、寄り道スポットを、30の区間ごとにまとめました。</p>
-<dl class="figs">
-<div><dt>歩く距離</dt><dd>約{tw:.0f}km</dd></div>
-<div><dt>かかる時間</dt><dd>約12〜14時間</dd></div>
-<div><dt>歩数</dt><dd>約6万歩</dd></div>
-<div><dt>駅の数</dt><dd>30駅</dd></div>
-</dl>
 <p class="cta"><a class="btn" href="{self.url('/kukan/')}">30区間ガイドを見る</a><a class="btn ghost" href="{self.url('/checker/')}">進捗チェッカーを使う</a></p>
 </div>
-<figure class="hero-map">{self.map_svg(links=True, size=400)}<figcaption>駅名を押すと、その駅から次の駅までの歩き方を開きます（内回り）。</figcaption></figure>
-{self.loop_map_fig()}
+{self.station_picker()}
 </section>
 
 <section>
@@ -484,7 +482,8 @@ class Site:
         for a in self.articles:
             body = (a["body"].replace("{{base}}", self.base).replace("{{operator}}", esc(self.cfg["operator"]))
                     .replace("{{contact}}", contact).replace("{{total_km}}", str(self.total_km))
-                    .replace("{{seglist}}", self.seg_list()).replace("{{map}}", self.map_svg(links=True)))
+                    .replace("{{seglist}}", self.seg_list()).replace("{{map}}", self.map_svg(links=True))
+                    .replace("{{stations}}", self.station_picker()))
             if "{{herobanner}}" in body:
                 body = body.replace("{{herobanner}}", self.hero_banner())
             if "{{loopmap}}" in body:
