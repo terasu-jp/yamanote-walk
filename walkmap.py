@@ -35,7 +35,11 @@ def nice_scale(meters):
     return 10000
 
 
-def render(route, waypoints, label_pins=False, title="歩く道のりの地図"):
+# 一周の地図で、駅名を外側の決まった向きに出す駅（重なりよけ）
+LABEL_DIR = {"高輪ゲートウェイ": (1, 0), "品川": (1, 0.3), "五反田": (-1, 0), "目黒": (-1, 0), "大崎": (0, 1), "田町": (1, 0)}
+
+
+def render(route, waypoints, label_pins=False, title="歩く道のりの地図", pin_style="number"):
     pts = route["points"]
     lats = [p[0] for p in pts] + [w["lat"] for w in waypoints]
     lngs = [p[1] for p in pts] + [w["lng"] for w in waypoints]
@@ -94,6 +98,22 @@ def render(route, waypoints, label_pins=False, title="歩く道のりの地図")
     g.append(f'<path d="{rd}" fill="none" stroke="{COL["route_glow"]}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>')
     g.append(f'<path d="{rd}" fill="none" stroke="{COL["route"]}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>')
     g.append('</g>')
+    if pin_style == "dot":
+        P = [xy(w["lat"], w["lng"]) for w in waypoints]
+        cx = sum(p[0] for p in P) / len(P)
+        cy = sum(p[1] for p in P) / len(P)
+        for w, (x, y) in zip(waypoints, P):
+            dx, dy = x - cx, y - cy
+            n = math.hypot(dx, dy) or 1
+            ux, uy = LABEL_DIR.get(w["name"], (dx / n, dy / n))
+            anc = "start" if ux > 0.35 else ("end" if ux < -0.35 else "middle")
+            tx, ty = x + ux * 14, y + uy * 14 + 4
+            if anc == "middle":
+                ty = y + uy * 16 + (10 if uy > 0 else -2)
+            g.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="#fff" stroke="{COL["pin"]}" stroke-width="2.6"/>')
+            g.append(f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="{anc}" font-size="12.5" font-weight="700" fill="{COL["label"]}" '
+                     f'stroke="{COL["bg"]}" stroke-width="4" paint-order="stroke">{html.escape(w["name"])}</text>')
+        waypoints = []
     # 番号つきの地点
     for i, w in enumerate(waypoints):
         x, y = xy(w["lat"], w["lng"])
@@ -134,3 +154,22 @@ def figure(key, waypoints, caption, label_pins=False, show_list=True):
     legend = f'<ol class="walkmap-list">{lis}</ol>' if lis else ""
     return (f'<figure class="walkmap-fig">{svg}<figcaption>{html.escape(caption)}'
             f'（地図上の道のり 約{km:.1f}km）</figcaption>{legend}</figure>')
+
+
+def render_loop(stations, title="山手線一周の歩くルート"):
+    """山手線30区間の道のりをつないだ一周の地図。駅名は環の外側に置く。区間のデータが欠けていれば空文字。"""
+    pts, ctx = [], {k: [] for k in ("water", "river", "green", "rail", "road", "road_major")}
+    for i, a in enumerate(stations):
+        b = stations[(i + 1) % len(stations)]
+        r = load_route(f"kukan-{a['slug']}-{b['slug']}")
+        if not r:
+            return ""
+        pts += r["points"]
+        for k in ctx:
+            if k != "road":  # 全体図では細い道を省く
+                ctx[k] += r.get("context", {}).get(k, [])
+    route = {"points": pts, "context": ctx}
+    # 駅の印と名前は render の座標変換を使って描く（番号ピンの代わりに小さな丸）
+    wps = [{"name": s["name"], "lat": s["lat"], "lng": s["lng"]} for s in stations]
+    svg = render(route, wps, title=title, pin_style="dot")
+    return svg

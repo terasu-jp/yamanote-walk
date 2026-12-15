@@ -280,6 +280,7 @@ class Site:
 <p class="cta"><a class="btn" href="{self.url('/kukan/')}">30区間ガイドを見る</a><a class="btn ghost" href="{self.url('/checker/')}">進捗チェッカーを使う</a></p>
 </div>
 <figure class="hero-map">{self.map_svg(links=True, size=400)}<figcaption>駅名を押すと、その駅から次の駅までの歩き方を開きます（内回り）。</figcaption></figure>
+{self.loop_map_fig()}
 </section>
 
 <section>
@@ -335,6 +336,18 @@ class Site:
         self.page("/kukan/", "山手線30区間の歩き方（駅間の距離・徒歩時間の一覧）",
                   "山手線の全30区間について、駅から次の駅まで歩いたときの距離と時間、ルート、注意点、寄り道スポット、休憩場所をまとめた一覧です。",
                   body, crumbs=[("30区間ガイド", "/kukan/")])
+
+    def loop_map_fig(self):
+        svg = walkmap.render_loop(self.st)
+        if not svg:
+            return ""
+        (DIST / "maps").mkdir(exist_ok=True)
+        (DIST / "maps" / "yamanote-loop.svg").write_text(svg, encoding="utf-8")
+        m = re.search(r'viewBox="0 0 (\d+) (\d+)"', svg)
+        img = (f'<img class="walkmap" src="{self.url("/maps/yamanote-loop.svg")}" width="{m.group(1)}" height="{m.group(2)}" '
+               'alt="山手線一周の歩くルートの地図" loading="lazy" decoding="async">')
+        return (f'<figure class="walkmap-fig">{img}<figcaption>実際の歩く道のりでつないだ山手線一周のルート'
+                f'（駅のあいだの道のりは各区間ページの地図と同じです）</figcaption></figure>')
 
     def kukan_map(self, a, b):
         fig = walkmap.figure(f"kukan-{a['slug']}-{b['slug']}",
@@ -464,6 +477,8 @@ class Site:
             body = (a["body"].replace("{{base}}", self.base).replace("{{operator}}", esc(self.cfg["operator"]))
                     .replace("{{contact}}", contact).replace("{{total_km}}", str(self.total_km))
                     .replace("{{seglist}}", self.seg_list()).replace("{{map}}", self.map_svg(links=True)))
+            if "{{loopmap}}" in body:
+                body = body.replace("{{loopmap}}", self.loop_map_fig())
             body = self.add_photos(a["slug"], body)
             amap = self.article_map(a["slug"])
             if amap:
