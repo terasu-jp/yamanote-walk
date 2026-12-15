@@ -364,7 +364,7 @@ class Site:
             credit = f'写真: {esc(m["artist"] or "不明")} / <a href="{esc(m["page"])}" rel="noopener">Wikimedia Commons</a>'
             credit += (f'（<a href="{esc(m["license_url"])}" rel="noopener license">{esc(m["license"])}</a>）'
                        if m.get("license_url") else f'（{esc(m["license"])}）')
-            fig = (f'<figure class="photo"><img src="{esc(m["thumb"])}" width="{m["w"]}" height="{m["h"]}" '
+            fig = (f'<figure class="photo"><img src="{esc(m["thumb"].split("?")[0])}" width="{m["w"]}" height="{m["h"]}" '
                    f'alt="{esc(ph["caption"])}" loading="lazy" decoding="async">'
                    f'<figcaption>{esc(ph["caption"])}<span class="credit">{credit}</span></figcaption></figure>')
             pat = re.compile(r"<h[23][^>]*>" + re.escape(ph["at"]) + r"</h[23]>")
