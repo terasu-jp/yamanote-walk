@@ -100,3 +100,5 @@ button{cursor:pointer;font-weight:700}
 .photo img{display:block;width:100%;max-width:720px;height:auto;margin:0 auto;border-radius:14px;background:var(--card)}
 .photo figcaption{font-size:.84rem;color:var(--muted);text-align:center;margin-top:.4em}
 .photo .credit{display:block;font-size:.72rem;opacity:.85}
+.hero-banner{margin:0 0 1.4em}
+.hero-banner img{display:block;width:100%;height:auto;border-radius:14px}

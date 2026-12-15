@@ -266,7 +266,7 @@ class Site:
             g = self.seg(i)
             rows.append(f'<tr><td>{i + 1}</td><td><a href="{self.url(g["path"])}">{esc(g["a"]["name"])} → {esc(g["b"]["name"])}</a></td>'
                         f'<td>{g["walk"]:.1f}km</td><td>約{fmt_min(g["min4"])}</td><td>{g["cum_after"] * self.factor:.1f}km</td></tr>')
-        body = f"""
+        body = self.hero_banner(eager=True) + f"""
 <section class="hero">
 <div>
 <h1>山手線一周<br>ウォーキング<br>完全ガイド</h1>
@@ -336,6 +336,14 @@ class Site:
         self.page("/kukan/", "山手線30区間の歩き方（駅間の距離・徒歩時間の一覧）",
                   "山手線の全30区間について、駅から次の駅まで歩いたときの距離と時間、ルート、注意点、寄り道スポット、休憩場所をまとめた一覧です。",
                   body, crumbs=[("30区間ガイド", "/kukan/")])
+
+    def hero_banner(self, eager=False):
+        load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+        return (f'<figure class="hero-banner"><img src="{self.url("/hero-yamanote.jpg")}" '
+                f'srcset="{self.url("/hero-yamanote-960.jpg")} 960w, {self.url("/hero-yamanote.jpg")} 1600w" '
+                'sizes="(max-width: 1000px) 100vw, 1000px" width="1600" height="900" '
+                'alt="山手線一周ウォークの地図。約43km・30区間・休憩込み12〜14時間。池袋・新宿・渋谷・品川・東京・上野を通る一周ルートと5kmごとの目安" '
+                f'{load} decoding="async"></figure>')
 
     def loop_map_fig(self):
         svg = walkmap.render_loop(self.st)
@@ -477,6 +485,8 @@ class Site:
             body = (a["body"].replace("{{base}}", self.base).replace("{{operator}}", esc(self.cfg["operator"]))
                     .replace("{{contact}}", contact).replace("{{total_km}}", str(self.total_km))
                     .replace("{{seglist}}", self.seg_list()).replace("{{map}}", self.map_svg(links=True)))
+            if "{{herobanner}}" in body:
+                body = body.replace("{{herobanner}}", self.hero_banner())
             if "{{loopmap}}" in body:
                 body = body.replace("{{loopmap}}", self.loop_map_fig())
             body = self.add_photos(a["slug"], body)
