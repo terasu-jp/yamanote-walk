@@ -33,6 +33,15 @@ def load():
     return arts
 
 
+MAP_REQUIRED_FROM = dt.date(2026, 12, 16)  # この日以降に公開する auto 記事は、歩くルートの地図が必須
+
+
+def walk_hash(w):
+    import hashlib
+    core = {k: w.get(k) for k in ("waypoints", "via", "loop")}
+    return hashlib.sha1(json.dumps(core, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
+
+
 class ContentTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -71,6 +80,33 @@ class ContentTest(unittest.TestCase):
                     self.assertRegex(x.split("|", 1)[1].strip(), r"^https://")
                 for bad in ("{{", "TODO", "lorem", "〇〇", "XX"):
                     self.assertNotIn(bad, body)
+
+    def test_walk_maps(self):
+        """地図の地点（data/walks）があれば、その地点で作ったルート（data/routes）がそろっていること。"""
+        for f in sorted((ROOT / "data" / "walks").glob("*.json")):
+            with self.subTest(f.name):
+                w = json.loads(f.read_text(encoding="utf-8"))
+                self.assertGreaterEqual(len(w["waypoints"]), 2)
+                for p in w["waypoints"]:
+                    self.assertTrue(p.get("name"))
+                    self.assertTrue(35.0 < p["lat"] < 36.2 and 139.0 < p["lng"] < 140.3, p)
+                r = ROOT / "data" / "routes" / f.name
+                self.assertTrue(r.exists(), f"{f.stem}: ルートがまだない（routes.yml の完了を待つ）")
+                self.assertEqual(json.loads(r.read_text(encoding="utf-8"))["hash"], walk_hash(w),
+                                 f"{f.stem}: 地点を変えたあとのルートがまだない")
+        for name, m, _ in self.auto:
+            if dt.date.fromisoformat(m["published"]) >= MAP_REQUIRED_FROM:
+                with self.subTest(name):
+                    self.assertTrue((ROOT / "data" / "walks" / f'{m["slug"]}.json').exists(), f"{name}: 地図の地点がない")
+
+    def test_photos_spec(self):
+        for f in sorted((ROOT / "data" / "photos").glob("*.json")):
+            if f.name.startswith("_"):
+                continue
+            with self.subTest(f.name):
+                for p in json.loads(f.read_text(encoding="utf-8")):
+                    self.assertTrue(p["file"].startswith("File:"), p)
+                    self.assertTrue(p.get("caption") and p.get("at"), p)
 
     def test_not_too_similar(self):
         g = {name: grams(text_of(body)) for name, _, body in self.arts}

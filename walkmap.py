@@ -88,8 +88,8 @@ def render(route, waypoints, label_pins=False, title="歩く道のりの地図")
             g.append(f'<path d="{d}" fill="none" stroke="{COL["road"]}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>')
     if ctx.get("rail"):
         d = "".join(path(l) for l in ctx["rail"])
-        g.append(f'<path d="{d}" fill="none" stroke="{COL["rail"]}" stroke-width="3.4"/>')
-        g.append(f'<path d="{d}" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="7 7"/>')
+        g.append(f'<g opacity=".55"><path d="{d}" fill="none" stroke="{COL["rail"]}" stroke-width="2.6"/>'
+                 f'<path d="{d}" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-dasharray="6 6"/></g>')
     rd = path(pts)
     g.append(f'<path d="{rd}" fill="none" stroke="{COL["route_glow"]}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>')
     g.append(f'<path d="{rd}" fill="none" stroke="{COL["route"]}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>')
@@ -119,7 +119,7 @@ def render(route, waypoints, label_pins=False, title="歩く道のりの地図")
              '地図データ © OpenStreetMap contributors</text>')
     defs = f'<defs><clipPath id="c"><rect x="6" y="6" width="{W - 12}" height="{H - 12}" rx="14"/></clipPath></defs>'
     return (f'<svg class="walkmap" viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(title)}" '
-            f'xmlns="http://www.w3.org/2000/svg">{defs}{"".join(g)}'
+            f'xmlns="http://www.w3.org/2000/svg" font-family="Hiragino Sans,Noto Sans JP,Yu Gothic UI,Meiryo,sans-serif">{defs}{"".join(g)}'
             f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="none" stroke="{COL["frame"]}" stroke-width="2"/></svg>')
 
 

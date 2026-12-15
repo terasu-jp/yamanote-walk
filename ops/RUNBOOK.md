@@ -10,7 +10,7 @@
 - 品質チェック（`python -m unittest discover -s tests`）に落ちた記事は公開しない。基準をゆるめない。テストを消さない・スキップしない。
 - 確認できない事実は書かない。ネットの情報は一次情報（自治体・施設・鉄道会社の公式サイト）を優先する。
 - 1日に新規・加筆あわせて **最大3本**。AdSense 審査中（`site.config.json` の `adsense_client` が空、または ops/strategy.md に審査中とある間）は **最大2本**。
-- 他社サイトの文章を写さない。地図画像・写真を無断で載せない。
+- 他社サイトの文章を写さない。地図画像・写真を無断で載せない（地図は自前で描くイラスト地図、写真はライセンス表示つきの Wikimedia Commons か村山さんの写真だけ）。
 
 ## 目指すもの（村山さん, 2026-12-15）
 毎日、サイトを伸ばすためのリサーチ・振り返り・新しいアイディアを使い、毎日更新されるサイトとして検索エンジンの評価を最大限に獲る。SEO 対策で抜きん出たサイトにする。
@@ -32,10 +32,16 @@
    選んだ理由を日報に書く。
 4. **調べる**: 1本ごとに Web 検索で一次情報を確認する（コースの順路、駅からの距離、所要時間、施設名、開門・開館時間、季節の見ごろ時期）。距離はおおよその徒歩距離を地図上の道のりから見積もり、「約」をつける。
 5. **書く**（下の「記事の形式」）。
+5.5 **地図と写真を用意する**（村山さんの決定, 2026-12-15: 散歩サイトなので、文字だけでなく歩く導線の地図と町の写真で伝える）
+   - 地図: `data/walks/{slug}.json` に、本文の「順路」と同じ順で地点（`waypoints`: name, lat, lng）を書く。`caption` に地図の説明。一周コースは `"loop": true`。ルートを特定の道に通したいときは `via`（`after`: 何番目の地点のあとか, lat, lng）を足す。座標は Wikipedia・公式サイトなどで確かめる。
+   - 写真: `data/photos/{slug}.json` に、Wikimedia Commons のファイル名（`File:...`）、`caption`、入れる見出し（`at`: h2/h3 の文字そのまま）を2〜4枚書く。Commons は Web 検索（allowed_domains に commons.wikimedia.org）で探す。写真の年が古いときは caption に「（写真は2022年のもの）」のように書く。CC0・CC BY・CC BY-SA・パブリックドメイン以外は自動で外れる。AI で作った画像や、ライセンスのわからない画像は使わない。
+   - いったん `daily/YYYY-MM-DD` ブランチに push する（まだ PR は作らない）。GitHub Actions の「歩くルートを作る」（routes.yml）が道のりと写真の情報を取って、同じブランチに「歩くルートを更新」という commit を足す（1本1分ほど。作業コンテナからは地図サービスに届かないのでこの方法をとる）。`git fetch` で commit が来るまで待ち（最大25分）、`git pull` する。
+   - `data/routes/{slug}.json` の `distance_m`（地図上の道のり）、`streets`（通る道の名前）、`waypoint_check`（各地点の近くの地名）を見て、地点の置き間違いがないか確かめる。本文の距離・時間は `distance_m` に合わせる。`data/photos/_meta.json` の `desc` を見て、写真の中身と caption が合っているか確かめる。
+   - 2026-12-16 以降に公開する auto 記事は、地図（data/walks）がないと品質チェックに落ちる。
 6. **確認する**: `python build.py --base-url https://walk.terasu.jpn.com` と `python -m unittest discover -s tests -v`。落ちたら直す。直せない記事は `content/` から外し、backlog の status を `blocked` にして理由を note に書く。
 7. **backlog を更新**: 作った item の status を `done`、`url` に公開 URL、`date` に日付。
 8. **日報**: `ops/reports/YYYY-MM-DD.md` に、作った/直したページ（URL）、選んだ理由、確認した出典、数字の前日・前週比、明日以降に回したもの、困っていることを書く。
-9. **公開**: `git checkout -b daily/YYYY-MM-DD`（同じ日の2回目は `daily/YYYY-MM-DD-2`）で commit し、`git push -u origin <ブランチ>`（ネットワークエラーは最大4回やり直す）。`gh api repos/terasu-jp/yamanote-walk/pulls -f title=... -f head=<ブランチ> -f base=main -f body=...` で PR を作る（本文に日報の要点）。コミットメッセージは日本語で「日次更新 YYYY-MM-DD: 記事名…」。
+9. **公開**: `daily/YYYY-MM-DD`（同じ日の2回目は `daily/YYYY-MM-DD-2`）に commit し、`git push -u origin <ブランチ>`（ネットワークエラーは最大4回やり直す）。地図のルートがそろってテストが通ってから PR を作る（PR を作るとすぐ自動マージが動くため）。`gh api repos/terasu-jp/yamanote-walk/pulls -f title=... -f head=<ブランチ> -f base=main -f body=...` で PR を作る（本文に日報の要点）。コミットメッセージは日本語で「日次更新 YYYY-MM-DD: 記事名…」。
 10. **公開の確認**: 数分後に `gh api repos/terasu-jp/yamanote-walk/pulls/<番号> --jq .merged` が true になり、「公開」ワークフローが成功し、新しい URL が 200 を返すこと（`curl -sI`）を確かめる。マージされない場合は Actions のログを見て原因を直し、同じブランチに push し直す。直せない場合は日報に書いて PR を残し、村山さんへの要対応事項として返す。
 11. 最後に、日報の要点（作ったページ、数字、要対応事項）を3〜5行で返して終わる。
 
