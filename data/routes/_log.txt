@@ -1,3 +1,3 @@
-[    53s] kukan-takanawa-gateway-tamachi: 1703 m, 26 pts
-[   104s] kokyo-isshu: 6324 m, 2 pts
-[   105s] updated 2 routes
+[    62s] kokyo-isshu: 5930 m, 88 pts
+[   119s] marunouchi-illumination: 2204 m, 30 pts
+[   120s] updated 2 routes
