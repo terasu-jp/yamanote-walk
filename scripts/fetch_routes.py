@@ -23,7 +23,8 @@ OUT = ROOT / "data" / "routes"
 UA = "walk.terasu.jpn.com route builder (https://walk.terasu.jpn.com/about/)"
 ROUTER = "https://routing.openstreetmap.de/routed-foot/route/v1/foot/"
 NOMINATIM = "https://nominatim.openstreetmap.org/reverse"
-OVERPASS = "https://overpass-api.de/api/interpreter"
+OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter",
+            "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
 CTX_VERSION = 1  # 背景の描き方（取る地物）を変えたら上げる
 
 
@@ -98,17 +99,18 @@ def fetch_context(line):
 );
 out geom;"""
     data = urllib.parse.urlencode({"data": q}).encode()
-    req = urllib.request.Request(OVERPASS, data=data, headers={"User-Agent": UA})
-    for attempt in range(3):
+    for attempt in range(6):  # 混んでいると 502/504 が出るので、サーバーを替えながら待ってやり直す
+        url = OVERPASS[attempt % len(OVERPASS)]
+        req = urllib.request.Request(url, data=data, headers={"User-Agent": UA})
         try:
             with urllib.request.urlopen(req, timeout=100) as r:
                 els = json.load(r)["elements"]
             break
         except Exception as ex:  # noqa: BLE001
-            if attempt == 2:
+            if attempt == 5:
                 raise
-            log(f"overpass retry {ex}")
-            time.sleep(10 * (attempt + 1))
+            log(f"overpass retry {url.split('/')[2]} {ex}")
+            time.sleep(8 * (attempt + 1))
     ctx = {"bbox": [round(s, 5), round(w, 5), round(n, 5), round(e, 5)],
            "water": [], "river": [], "green": [], "rail": [], "road": [], "road_major": []}
 
