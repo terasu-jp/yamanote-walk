@@ -1,35 +1,19 @@
-[     4s] overpass retry HTTP Error 502: Bad Gateway
-[    58s] overpass retry HTTP Error 504: Gateway Timeout
-[   117s] kukan-tokyo-kanda: 1460 m, 34 pts
-[   164s] kukan-kanda-akihabara: 1182 m, 22 pts
-[   214s] kukan-akihabara-okachimachi: 1418 m, 31 pts
-[   258s] kukan-okachimachi-ueno: 1234 m, 28 pts
-[   263s] overpass retry HTTP Error 502: Bad Gateway
-[   273s] overpass retry HTTP Error 502: Bad Gateway
-[   294s] kukan-ueno-uguisudani: failed HTTP Error 502: Bad Gateway
-[   342s] kukan-uguisudani-nippori: 1935 m, 40 pts
-[   395s] kukan-nippori-nishi-nippori: 884 m, 20 pts
-[   455s] kukan-nishi-nippori-tabata: 900 m, 14 pts
-[   459s] overpass retry HTTP Error 502: Bad Gateway
-[   470s] overpass retry HTTP Error 502: Bad Gateway
-[   540s] kukan-tabata-komagome: 1577 m, 29 pts
-[   592s] kukan-komagome-sugamo: 865 m, 15 pts
-[   596s] overpass retry HTTP Error 502: Bad Gateway
-[   652s] kukan-sugamo-otsuka: 1149 m, 28 pts
-[   656s] overpass retry HTTP Error 502: Bad Gateway
-[   715s] kukan-otsuka-ikebukuro: 2363 m, 42 pts
-[   760s] kukan-ikebukuro-mejiro: 1247 m, 31 pts
-[   765s] overpass retry HTTP Error 502: Bad Gateway
-[   818s] kukan-mejiro-takadanobaba: 1316 m, 24 pts
-[   874s] kukan-takadanobaba-shin-okubo: 1508 m, 17 pts
-[   878s] overpass retry HTTP Error 502: Bad Gateway
-[   888s] overpass retry HTTP Error 502: Bad Gateway
-[   948s] kukan-shin-okubo-shinjuku: 1523 m, 35 pts
-[   997s] kukan-shinjuku-yoyogi: 934 m, 18 pts
-[  1061s] kukan-yoyogi-harajuku: 1817 m, 29 pts
-[  1096s] kukan-harajuku-shibuya: 1564 m, 34 pts
-[  1141s] kukan-shibuya-ebisu: 1770 m, 40 pts
-[  1146s] overpass retry HTTP Error 502: Bad Gateway
-[  1214s] kukan-ebisu-meguro: 1678 m, 21 pts
-[  1215s] time budget reached; the rest will be fetched next run
-[  1215s] updated 20 routes
+[    38s] kukan-ueno-uguisudani: 1901 m, 46 pts
+[    81s] kukan-meguro-gotanda: 1221 m, 20 pts
+[   125s] kukan-gotanda-osaki: 1105 m, 28 pts
+[   172s] kukan-osaki-shinagawa: 2069 m, 40 pts
+[   225s] kukan-shinagawa-takanawa-gateway: 1069 m, 19 pts
+[   230s] overpass retry HTTP Error 502: Bad Gateway
+[   240s] overpass retry HTTP Error 502: Bad Gateway
+[   260s] kukan-takanawa-gateway-tamachi: failed HTTP Error 502: Bad Gateway
+[   264s] overpass retry HTTP Error 502: Bad Gateway
+[   322s] kukan-tamachi-hamamatsucho: 1803 m, 24 pts
+[   387s] kukan-hamamatsucho-shimbashi: 1511 m, 28 pts
+[   443s] kukan-shimbashi-yurakucho: 1218 m, 21 pts
+[   448s] overpass retry HTTP Error 502: Bad Gateway
+[   514s] kukan-yurakucho-tokyo: 954 m, 23 pts
+[   527s] overpass retry HTTP Error 502: Bad Gateway
+[   538s] overpass retry HTTP Error 502: Bad Gateway
+[   558s] kokyo-isshu: failed HTTP Error 502: Bad Gateway
+[   610s] marunouchi-illumination: 2355 m, 31 pts
+[   611s] updated 10 routes
