@@ -1,3 +1,2 @@
-[    60s] hatsumode-kanda-nezu: 3919 m, 70 pts
-[   111s] nenmatsu-nenshi-sanpo: 3662 m, 79 pts
-[   112s] updated 2 routes
+[    69s] hatsumode-kanda-nezu: 3884 m, 64 pts
+[    70s] updated 1 routes
