@@ -1,3 +1,4 @@
-[    63s] illumination-hashigo: 5883 m, 116 pts
-[   120s] kokyo-higashigyoen: 2552 m, 78 pts
-[   121s] updated 2 routes
+[    17s] overpass retry overpass-api.de <urlopen error [Errno 101] Network is unreachable>
+[    26s] overpass retry overpass.private.coffee Expecting value: line 1 column 1 (char 0)
+[    58s] hatsumode-kanda-nezu: 3749 m, 61 pts
+[    59s] updated 1 routes
