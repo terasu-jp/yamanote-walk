@@ -26,10 +26,13 @@ jobs:
       - name: 取得
         env:
           GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          GOOGLE_OAUTH_REFRESH_TOKEN: ${{ secrets.GOOGLE_OAUTH_REFRESH_TOKEN }}
           GSC_SITE_URL: https://walk.terasu.jpn.com/
           GA4_PROPERTY_ID: "569625404"
         run: |
-          if [ -z "$GOOGLE_SA_KEY" ]; then echo "GOOGLE_SA_KEY が未設定なのでとばします"; exit 0; fi
+          if [ -z "$GOOGLE_SA_KEY" ] && [ -z "$GOOGLE_OAUTH_REFRESH_TOKEN" ]; then echo "認証情報が未設定なのでとばします"; exit 0; fi
           python scripts/fetch_metrics.py
       - name: 保存
         run: |
