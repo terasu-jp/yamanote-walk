@@ -83,6 +83,18 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/KandaMyojinGate8837.jpg/960px-KandaMyojinGate8837.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 960
  },
+ "File:Kyu furukawa teien yokan.jpg": {
+  "artist": "photo by monado",
+  "date": "2007-03-28",
+  "desc": "Western-style house at Kyu-Furukawa Gardens",
+  "h": 643,
+  "license": "CC BY-SA 2.5",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+  "ok": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Kyu_furukawa_teien_yokan.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Kyu_furukawa_teien_yokan.jpg/960px-Kyu_furukawa_teien_yokan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 960
+ },
  "File:Marunouchi Illumination 2022 (52646998543).jpg": {
   "artist": "Dick Thomas Johnson from Tokyo, Japan",
   "date": "2022-12-11 18:14",
@@ -129,6 +141,18 @@
   "ok": true,
   "page": "https://commons.wikimedia.org/wiki/File:Ninomaru_Grove,_East_Gardens_of_the_Imperial_Palace_-_Tokyo,_Japan_-_DSC09017.JPG",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Ninomaru_Grove%2C_East_Gardens_of_the_Imperial_Palace_-_Tokyo%2C_Japan_-_DSC09017.JPG/960px-Ninomaru_Grove%2C_East_Gardens_of_the_Imperial_Palace_-_Tokyo%2C_Japan_-_DSC09017.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 960
+ },
+ "File:Rikugien3.jpg": {
+  "artist": "No machine-readable author provided. Fg2 assumed (based on copyright claims).",
+  "date": "29 March 2005 (original upload date)",
+  "desc": "Rikugien, a Japanese garden in Tokyo , Japan . I took the photo.",
+  "h": 786,
+  "license": "Public domain",
+  "license_url": "",
+  "ok": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Rikugien3.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Rikugien3.jpg/960px-Rikugien3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 960
  },
  "File:Roppongi Hills Keyakizaka Illumination 2024 (2).jpg": {
@@ -215,6 +239,18 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Tokyo_Station_Marunouchi_Building_Night_view1_201912.jpg/960px-Tokyo_Station_Marunouchi_Building_Night_view1_201912.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 960
  },
+ "File:Yanaka cemetery.jpg": {
+  "artist": "Multa",
+  "date": "2006-04",
+  "desc": "Yanaka_cemetery ja : 谷中霊園",
+  "h": 720,
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "ok": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Yanaka_cemetery.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Yanaka_cemetery.jpg/960px-Yanaka_cemetery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 960
+ },
  "File:Yushima Tenjin Shrine, Tokyo.jpg": {
   "artist": "Manish Prabhune",
   "date": "15 February 2008",
@@ -225,6 +261,18 @@
   "ok": true,
   "page": "https://commons.wikimedia.org/wiki/File:Yushima_Tenjin_Shrine,_Tokyo.jpg",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Yushima_Tenjin_Shrine%2C_Tokyo.jpg/960px-Yushima_Tenjin_Shrine%2C_Tokyo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 960
+ },
+ "File:Yuyake dandan Yanaka Taito Tokyo Mar 7, 2014.jpg": {
+  "artist": "Emma",
+  "date": "2014-03-07 10:55:27",
+  "desc": "A photo of \"Yuyake-dandan\"(Stairs at Yanaka ginza shopping street) with a cat,Yanaka,Taito-ku,Tokyo,Japan.",
+  "h": 1280,
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "ok": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Yuyake_dandan_Yanaka_Taito_Tokyo_Mar_7,_2014.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Yuyake_dandan_Yanaka_Taito_Tokyo_Mar_7%2C_2014.jpg/960px-Yuyake_dandan_Yanaka_Taito_Tokyo_Mar_7%2C_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 960
  }
 }

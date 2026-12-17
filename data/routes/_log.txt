@@ -1,4 +1,10 @@
-[    17s] overpass retry overpass-api.de <urlopen error [Errno 101] Network is unreachable>
-[    26s] overpass retry overpass.private.coffee Expecting value: line 1 column 1 (char 0)
-[    58s] hatsumode-kanda-nezu: 3749 m, 61 pts
-[    59s] updated 1 routes
+[    10s] overpass retry overpass-api.de <urlopen error [Errno 101] Network is unreachable>
+[    18s] overpass retry overpass.private.coffee Expecting value: line 1 column 1 (char 0)
+[    36s] overpass retry maps.mail.ru HTTP Error 504: Gateway Time-out
+[    60s] overpass retry overpass-api.de <urlopen error [Errno 101] Network is unreachable>
+[    92s] overpass retry overpass.private.coffee Expecting value: line 1 column 1 (char 0)
+[   134s] shogatsu-teien-komagome: failed HTTP Error 504: Gateway Time-out
+[   146s] overpass retry overpass-api.de <urlopen error [Errno 101] Network is unreachable>
+[   154s] overpass retry overpass.private.coffee Expecting value: line 1 column 1 (char 0)
+[   199s] yanesen-sanpo: 3049 m, 51 pts
+[   200s] updated 1 routes
