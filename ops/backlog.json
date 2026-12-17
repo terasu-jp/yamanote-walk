@@ -1,11 +1,11 @@
 {
   "_説明": "作るページの候補。日次運用で上から優先度順に選び、作ったら status を done にして url を書く。週次運用で追加・並べ替えする。priority: 1が最優先。deadline は季節記事の公開期限。",
   "items": [
-    {"id": "shichifukujin-yanaka", "type": "new", "category": "kisetsu-sanpo", "keyword": "谷中七福神 めぐり 歩く", "priority": 1, "deadline": "2026-12-28", "status": "todo", "note": "2026-12-15: 寺院・自治体の一次情報（期間・受付時間・色紙の扱い）が検索で見つからず見送り。各寺の公式サイトや台東区・荒川区・北区の観光ページを個別に探してから書く"},
+    {"id": "shichifukujin-yanaka", "type": "new", "category": "kisetsu-sanpo", "keyword": "谷中七福神 めぐり 歩く", "priority": 1, "deadline": "2026-12-28", "status": "todo", "note": "2026-12-15: 寺院・自治体の一次情報（期間・受付時間・色紙の扱い）が検索で見つからず見送り。各寺の公式サイトや台東区・荒川区・北区の観光ページを個別に探してから書く / 2026-12-18: 台東区公式観光情報（t-navi.city.taito.lg.jp）に「天王寺（谷中七福神 毘沙門天）」のページあり。ここから各寺の情報を当たる"},
     {"id": "shichifukujin-nihonbashi", "type": "new", "category": "kisetsu-sanpo", "keyword": "日本橋七福神 めぐり ルート", "priority": 1, "deadline": "2026-12-28", "status": "todo", "note": "2026-12-16: 公式（各神社・中央区観光協会）で期間・色紙の受付を確認できず見送り。Wikipediaでは宝田恵比寿神社が色紙から外れたとある。各神社の公式サイトを個別に確認してから"},
     {"id": "hatsumode-walk", "type": "new", "category": "kisetsu-sanpo", "keyword": "初詣 歩いて回る 東京 神社 はしご", "priority": 1, "deadline": "2026-12-28", "status": "done", "url": "https://walk.terasu.jpn.com/hatsumode-kanda-nezu/", "date": "2026-12-17", "note": "2026-12-17 公開（slug: hatsumode-kanda-nezu、神田明神・湯島天神・根津神社）。2027年1月以降、翌年版の行事日程に更新"},
     {"id": "shichifukujin-tokyo", "type": "new", "category": "kisetsu-sanpo", "keyword": "七福神めぐり 東京 一覧 歩く", "priority": 1, "deadline": "2026-12-30", "status": "todo"},
-    {"id": "yanesen-sanpo", "type": "new", "category": "tokyo-sanpo", "keyword": "谷根千 散歩コース", "priority": 2, "status": "todo"},
+    {"id": "yanesen-sanpo", "type": "new", "category": "tokyo-sanpo", "keyword": "谷根千 散歩コース", "priority": 2, "status": "done", "url": "https://walk.terasu.jpn.com/yanesen-sanpo/", "date": "2026-12-18", "note": "2026-12-18 公開（日暮里→谷中霊園→観音寺築地塀→夕やけだんだん→谷中銀座→へび道→根津神社、約2.9km）"},
     {"id": "asakusa-sanpo", "type": "new", "category": "tokyo-sanpo", "keyword": "浅草 散歩コース", "priority": 2, "status": "todo"},
     {"id": "kokyo-isshu", "type": "new", "category": "tokyo-sanpo", "keyword": "皇居 一周 歩く 距離 時間", "priority": 2, "status": "done", "url": "https://walk.terasu.jpn.com/kokyo-isshu/", "date": "2026-12-15"},
     {"id": "kagurazaka-sanpo", "type": "new", "category": "tokyo-sanpo", "keyword": "神楽坂 散歩コース", "priority": 2, "status": "todo"},
@@ -25,6 +25,7 @@
     {"id": "kukan-enrich", "type": "update", "category": "yamanote", "keyword": "山手線 駅間 徒歩（Search Console で表示が多い区間から）", "priority": 3, "note": "区間ページに実在のトイレ・休憩場所・寄り道を出典つきで加筆", "status": "todo"},
     {"id": "nenmatsu-sanpo-open", "type": "new", "category": "kisetsu-sanpo", "keyword": "年末年始 散歩 東京 開いている 公園", "priority": 2, "deadline": "2026-12-24", "status": "done", "note": "東御苑は12/28〜1/3休園など、年末年始に休む/開く散歩スポットを公式情報で整理。2026-12-16のアイディア 2026-12-17 公開（slug: nenmatsu-nenshi-sanpo）。2027年11月に2027〜28年版へ更新", "url": "https://walk.terasu.jpn.com/nenmatsu-nenshi-sanpo/", "date": "2026-12-17"},
     {"id": "baibayashizaka-ume", "type": "new", "category": "kisetsu-sanpo", "keyword": "皇居東御苑 梅 見ごろ 梅林坂", "priority": 3, "deadline": "2027-01-10", "status": "todo", "note": "梅林坂の花期は12月末〜2月（宮内庁）。東御苑の記事から派生"},
-    {"id": "shogatsu-teien-komagome", "type": "new", "category": "kisetsu-sanpo", "keyword": "六義園 旧古河庭園 正月開園 散歩", "priority": 1, "deadline": "2026-12-30", "status": "todo", "note": "2027年1月2日・3日の都立庭園の正月開園（都の発表 2026-11-25）に合わせ、駒込駅から六義園→旧古河庭園を歩く。2026-12-17のアイディア"}
+    {"id": "shogatsu-teien-komagome", "type": "new", "category": "kisetsu-sanpo", "keyword": "六義園 旧古河庭園 正月開園 散歩", "priority": 1, "deadline": "2026-12-30", "status": "done", "note": "2027年1月2日・3日の都立庭園の正月開園（都の発表 2026-11-25）に合わせ、駒込駅から六義園→旧古河庭園を歩く。2026-12-17のアイディア 2026-12-18 公開。2027年11月に翌年の正月開園の発表で日付を更新", "url": "https://walk.terasu.jpn.com/shogatsu-teien-komagome/", "date": "2026-12-18"},
+    {"id": "yamanote-teien", "type": "new", "priority": 2, "status": "todo", "category": "tokyo-sanpo", "note": "2026-12-18のアイディア: 山手線の駅から歩ける都立庭園まとめ（六義園・旧古河・旧芝離宮・浜離宮・小石川後楽園・旧岩崎邸）。駅からの徒歩分・入園料・季節の見どころを公園協会の公式で比較表に。各庭園の個別記事への入口にする", "keyword": "山手線 駅から歩ける 庭園"}
   ]
 }
