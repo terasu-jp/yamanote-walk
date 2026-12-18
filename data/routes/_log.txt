@@ -1,7 +1,4 @@
-[    16s] overpass retry overpass-api.de <urlopen error [Errno 101] Network is unreachable>
-[    25s] overpass retry overpass.private.coffee Expecting value: line 1 column 1 (char 0)
-[    68s] overpass retry maps.mail.ru HTTP Error 504: Gateway Timeout
-[    92s] overpass retry overpass-api.de <urlopen error [Errno 101] Network is unreachable>
-[   125s] overpass retry overpass.private.coffee Expecting value: line 1 column 1 (char 0)
-[   166s] yanaka-shichifukujin: failed HTTP Error 504: Gateway Time-out
-[   166s] updated 0 routes
+[    12s] overpass retry overpass-api.de <urlopen error [Errno 101] Network is unreachable>
+[    21s] overpass retry overpass.private.coffee Expecting value: line 1 column 1 (char 0)
+[    53s] yanaka-shichifukujin: 6150 m, 137 pts
+[    54s] updated 1 routes
