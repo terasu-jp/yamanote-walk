@@ -1,2 +1,4 @@
-[    69s] yanaka-shichifukujin: 6243 m, 144 pts
-[    70s] updated 1 routes
+[    67s] overpass retry overpass-api.de HTTP Error 504: Gateway Timeout
+[    76s] overpass retry overpass.private.coffee Expecting value: line 1 column 1 (char 0)
+[   108s] yanaka-shichifukujin: 6150 m, 137 pts
+[   109s] updated 1 routes
