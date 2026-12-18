@@ -1,4 +1,2 @@
-[    12s] overpass retry overpass-api.de <urlopen error [Errno 101] Network is unreachable>
-[    21s] overpass retry overpass.private.coffee Expecting value: line 1 column 1 (char 0)
-[    53s] yanaka-shichifukujin: 6150 m, 137 pts
-[    54s] updated 1 routes
+[    69s] yanaka-shichifukujin: 6243 m, 144 pts
+[    70s] updated 1 routes
