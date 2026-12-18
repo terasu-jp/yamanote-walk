@@ -1,10 +1,7 @@
-[    10s] overpass retry overpass-api.de HTTP Error 502: Bad Gateway
-[    19s] overpass retry overpass.private.coffee Expecting value: line 1 column 1 (char 0)
-[    36s] overpass retry maps.mail.ru HTTP Error 504: Gateway Time-out
-[    60s] overpass retry overpass-api.de HTTP Error 502: Bad Gateway
-[    93s] overpass retry overpass.private.coffee Expecting value: line 1 column 1 (char 0)
-[   149s] shogatsu-teien-komagome: 2340 m, 38 pts
-[   162s] overpass retry overpass-api.de HTTP Error 502: Bad Gateway
-[   170s] overpass retry overpass.private.coffee Expecting value: line 1 column 1 (char 0)
-[   198s] yanesen-sanpo: 2918 m, 46 pts
-[   199s] updated 2 routes
+[    16s] overpass retry overpass-api.de <urlopen error [Errno 101] Network is unreachable>
+[    25s] overpass retry overpass.private.coffee Expecting value: line 1 column 1 (char 0)
+[    68s] overpass retry maps.mail.ru HTTP Error 504: Gateway Timeout
+[    92s] overpass retry overpass-api.de <urlopen error [Errno 101] Network is unreachable>
+[   125s] overpass retry overpass.private.coffee Expecting value: line 1 column 1 (char 0)
+[   166s] yanaka-shichifukujin: failed HTTP Error 504: Gateway Time-out
+[   166s] updated 0 routes
