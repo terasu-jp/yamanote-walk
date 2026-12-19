@@ -1,2 +1,1 @@
-[    65s] asakusa-shichifukujin: 7204 m, 117 pts
-[    66s] updated 1 routes
+[     0s] updated 0 routes
