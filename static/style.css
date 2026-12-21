@@ -91,7 +91,7 @@ button{cursor:pointer;font-weight:700}
 .site-footer a{color:#cdeb9a}
 .related-sites{margin:0 0 1em;padding:0 0 1em;border-bottom:1px solid rgba(255,255,255,.18)}
 .related-sites h2{font-size:.95rem;margin:0 0 .4em;color:#fff}
-.related-sites p{margin:0}
+.related-sites ul{margin:0;padding:0;list-style:none;display:grid;gap:.7em}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .walkmap-fig{margin:1.4em 0}
 .walkmap{display:block;width:100%;height:auto;max-width:720px;margin:0 auto;border-radius:18px;box-shadow:0 2px 10px rgba(60,50,20,.08)}
