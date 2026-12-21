@@ -41,7 +41,7 @@
 6. **確認する**: `python build.py --base-url https://walk.terasu.jpn.com` と `python -m unittest discover -s tests -v`。落ちたら直す。直せない記事は `content/` から外し、backlog の status を `blocked` にして理由を note に書く。
 7. **backlog を更新**: 作った item の status を `done`、`url` に公開 URL、`date` に日付。
 8. **日報**: `ops/reports/YYYY-MM-DD.md` に、作った/直したページ（URL）、選んだ理由、確認した出典、数字の前日・前週比、明日以降に回したもの、困っていることを書く。
-9. **公開**: `daily/YYYY-MM-DD`（同じ日の2回目は `daily/YYYY-MM-DD-2`）に commit し、`git push -u origin <ブランチ>`（ネットワークエラーは最大4回やり直す）。地図のルートがそろってテストが通ってから PR を作る（PR を作るとすぐ自動マージが動くため）。`gh api repos/terasu-jp/yamanote-walk/pulls -f title=... -f head=<ブランチ> -f base=main -f body=...` で PR を作る（本文に日報の要点）。コミットメッセージは日本語で「日次更新 YYYY-MM-DD: 記事名…」。
+9. **公開**: `daily/YYYY-MM-DD`（同じ日の2回目は `daily/YYYY-MM-DD-2`）に commit し、`git push -u origin <ブランチ>`（ネットワークエラーは最大4回やり直す）。地図のルートがそろってテストが通ってから PR を作る（PR を作るとすぐ自動マージが動くため）。`data/walks` か `data/photos` を変えた push のあとは、最後の push でも「歩くルートを作る」が終わるのを待って `git pull` してから PR を作る（PR を作ったあとに自動 commit が入ると、自動公開が承認待ち action_required で止まる。2026-12-22 に発生）。`gh api repos/terasu-jp/yamanote-walk/pulls -f title=... -f head=<ブランチ> -f base=main -f body=...` で PR を作る（本文に日報の要点）。コミットメッセージは日本語で「日次更新 YYYY-MM-DD: 記事名…」。
 10. **公開の確認**: 数分後に `gh api repos/terasu-jp/yamanote-walk/pulls/<番号> --jq .merged` が true になり、「公開」ワークフローが成功し、新しい URL が 200 を返すこと（`curl -sI`）を確かめる。マージされない場合は Actions のログを見て原因を直し、同じブランチに push し直す。直せない場合は日報に書いて PR を残し、村山さんへの要対応事項として返す。
 11. 最後に、日報の要点（作ったページ、数字、要対応事項）を3〜5行で返して終わる。
 
