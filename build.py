@@ -219,6 +219,10 @@ class Site:
 <footer class="site-footer">
 <div class="wrap">
 <p>当サイトは個人・民間が運営する非公式のガイドで、JR東日本とは関係ありません。距離はJRの営業キロをもとにした目安です。店や施設の営業時間、工事による通行止めは変わることがあるので、歩く前に地図アプリなどで確認してください。</p>
+<section class="related-sites" aria-labelledby="related-sites-h">
+<h2 id="related-sites-h">関連サイト</h2>
+<p><a href="https://crane.terasu.jpn.com/">クレーンゲームみっけ｜全国のクレーンゲーム店・ゲームセンター検索</a><br>近くのクレーンゲーム店を、地名・店名・現在地から探せる検索サイトです。（運営：株式会社TERASU）</p>
+</section>
 <p><a href="{self.url('/about/')}">このサイトについて</a>｜<a href="{self.url('/privacy/')}">プライバシーポリシー</a>｜<a href="{self.url('/sitemap/')}">サイトマップ</a></p>
 <p>© {self.today.year} {esc(cfg['operator'])}</p>
 </div>

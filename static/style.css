@@ -89,6 +89,9 @@ button{cursor:pointer;font-weight:700}
 .site-footer{background:var(--deep);color:#eef6e6;padding:28px 0;font-size:.86rem}
 @media (prefers-color-scheme:dark){.site-footer{background:#15241a}}
 .site-footer a{color:#cdeb9a}
+.related-sites{margin:0 0 1em;padding:0 0 1em;border-bottom:1px solid rgba(255,255,255,.18)}
+.related-sites h2{font-size:.95rem;margin:0 0 .4em;color:#fff}
+.related-sites p{margin:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .walkmap-fig{margin:1.4em 0}
 .walkmap{display:block;width:100%;height:auto;max-width:720px;margin:0 auto;border-radius:18px;box-shadow:0 2px 10px rgba(60,50,20,.08)}
