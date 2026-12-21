@@ -221,7 +221,16 @@ class Site:
 <p>当サイトは個人・民間が運営する非公式のガイドで、JR東日本とは関係ありません。距離はJRの営業キロをもとにした目安です。店や施設の営業時間、工事による通行止めは変わることがあるので、歩く前に地図アプリなどで確認してください。</p>
 <section class="related-sites" aria-labelledby="related-sites-h">
 <h2 id="related-sites-h">関連サイト</h2>
-<p><a href="https://crane.terasu.jpn.com/">クレーンゲームみっけ｜全国のクレーンゲーム店・ゲームセンター検索</a><br>近くのクレーンゲーム店を、地名・店名・現在地から探せる検索サイトです。（運営：株式会社TERASU）</p>
+<ul>
+<li><a href="https://crane.terasu.jpn.com/">クレーンゲームみっけ｜全国のクレーンゲーム店・ゲームセンター検索</a><br>近くのクレーンゲーム店を、地名・店名・現在地から探せる検索サイトです。（運営：株式会社TERASU）</li>
+<li><a href="https://komamorou.terasu.jpn.com/">こまもろうマーク検索</a><br>こまもろうマーク（こども家庭庁の認定）のある塾・習い事を、地域とジャンルで探せる民間運営のサイトです。</li>
+<li><a href="https://oyakata.terasu.jpn.com/">一人親方の安全教育ナビ</a><br>建設系の一人親方に必要な特別教育を診断し、全国の講習日程を探せるサイトです。</li>
+<li><a href="https://www.nakamaterasu.com/">なかまテラス</a><br>技能実習・育成就労・特定技能の受け入れ先を、全国の名簿から探して比べられる情報サイトです。</li>
+<li><a href="https://aokippu.terasu.jpn.com/">自転車青切符マップ</a><br>全国の自転車の重点地区・路線を地図で見られて、青切符（反則金）のルールもわかるサイトです。</li>
+<li><a href="https://red.terasu.jpn.com/">新台RED</a><br>パチンコ・パチスロの導入前の新台を、みんなの期待度と稼働後の「また打ちたい」でランキングするサイトです。</li>
+<li><a href="https://webkakin.terasu.jpn.com/">ウェブ課金おトク比較</a><br>スマホゲームの公式ウェブショップとアプリ内課金を、同じ値段でもらえる個数で比べるサイトです。</li>
+<li><a href="https://p-next.net/">テナントの窓口 長野店</a><br>長野県の貸店舗・売店舗・テナント・事業用地を探せる、事業用不動産の専門店です。（株式会社ピーネクスト）</li>
+</ul>
 </section>
 <p><a href="{self.url('/about/')}">このサイトについて</a>｜<a href="{self.url('/privacy/')}">プライバシーポリシー</a>｜<a href="{self.url('/sitemap/')}">サイトマップ</a></p>
 <p>© {self.today.year} {esc(cfg['operator'])}</p>
