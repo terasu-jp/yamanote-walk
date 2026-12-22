@@ -1,8 +1,2 @@
-[    12s] overpass retry overpass-api.de HTTP Error 502: Bad Gateway
-[    22s] overpass retry overpass.private.coffee Expecting value: line 1 column 1 (char 0)
-[    65s] ippan-sanga-2027: 4712 m, 49 pts
-[    92s] overpass retry overpass-api.de HTTP Error 502: Bad Gateway
-[   100s] overpass retry overpass.private.coffee Expecting value: line 1 column 1 (char 0)
-[   117s] overpass retry maps.mail.ru HTTP Error 504: Gateway Time-out
-[   145s] taito-shichifukujin-kurabe: 9645 m, 186 pts
-[   146s] updated 2 routes
+[    14s] ippan-sanga-2027: 4827 m, 54 pts
+[    15s] updated 1 routes
