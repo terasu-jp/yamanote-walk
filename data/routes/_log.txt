@@ -1,3 +1,4 @@
-[    16s] meguro-yamanote-shichifukujin: 5044 m, 94 pts
-[    35s] shinjuku-yamanote-shichifukujin: 6533 m, 97 pts
-[    36s] updated 2 routes
+[    13s] overpass retry overpass-api.de HTTP Error 502: Bad Gateway
+[    22s] overpass retry overpass.private.coffee HTTP Error 504: Gateway Time-out
+[    49s] meguro-yamanote-shichifukujin: 4574 m, 79 pts
+[    50s] updated 1 routes

@@ -83,6 +83,18 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Hibiya_park.jpg/960px-Hibiya_park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 960
  },
+ "File:Hiroshige, Drum bridge at Meguro and Sunset Hill, 1857.jpg": {
+  "artist": "Utagawa Hiroshige",
+  "date": "1857 date QS:P571,+1857-00-00T00:00:00Z/",
+  "desc": "One Hundred Famous Views of Edo #111, \" The Drum Bridge and Sunset Hill at Meguro\" ( Meguro taikobashi yūhinooka ). Ukiyo-e print shows hows pedestrians crossing a stone bridge during a snowstorm.",
+  "h": 1447,
+  "license": "Public domain",
+  "license_url": "",
+  "ok": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Hiroshige,_Drum_bridge_at_Meguro_and_Sunset_Hill,_1857.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Hiroshige%2C_Drum_bridge_at_Meguro_and_Sunset_Hill%2C_1857.jpg/960px-Hiroshige%2C_Drum_bridge_at_Meguro_and_Sunset_Hill%2C_1857.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 960
+ },
  "File:Hosho-ji (Taito).JPG": {
   "artist": "Abasaa",
   "date": "2021-07-22",
@@ -357,6 +369,30 @@
   "ok": true,
   "page": "https://commons.wikimedia.org/wiki/File:Roppongi_Hills_Keyakizaka_Illumination_2024_(2).jpg",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Roppongi_Hills_Keyakizaka_Illumination_2024_%282%29.jpg/960px-Roppongi_Hills_Keyakizaka_Illumination_2024_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 960
+ },
+ "File:Ryusenji1.JPG": {
+  "artist": "Bariston",
+  "date": "2015-03-30 10:59:41",
+  "desc": "龍泉寺山門",
+  "h": 640,
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "ok": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Ryusenji1.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Ryusenji1.JPG/960px-Ryusenji1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 960
+ },
+ "File:Ryūsen-ji 11.jpg": {
+  "artist": "Syced",
+  "date": "30 March 2024 (according to Exif data)",
+  "desc": "Ryūsen-ji (building in Shimo-Meguro, Tokyo, Japan)",
+  "h": 1275,
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "ok": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Ry%C5%ABsen-ji_11.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Ry%C5%ABsen-ji_11.jpg/960px-Ry%C5%ABsen-ji_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 960
  },
  "File:Sakuradamon Gate (Koraimon Gate) of The Imperial Palace.JPG": {
