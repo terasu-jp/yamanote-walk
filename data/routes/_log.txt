@@ -1,3 +1,1 @@
-[    18s] shichifukujin-tokyo: 4416 m, 62 pts
-[    83s] tokai-shichifukujin: 6218 m, 87 pts
-[    84s] updated 2 routes
+[     0s] updated 0 routes
