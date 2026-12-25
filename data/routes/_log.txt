@@ -1,1 +1,3 @@
-[     0s] updated 0 routes
+[    17s] bairinzaka-ume: 1772 m, 55 pts
+[    31s] kokyo-higashigyoen: 2134 m, 65 pts
+[    32s] updated 2 routes
