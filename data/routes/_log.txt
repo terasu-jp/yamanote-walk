@@ -1,5 +1,1 @@
-[    16s] ebara-jinja-kanhizakura: 2434 m, 44 pts
-[    30s] hatsumode-kanda-nezu: 3596 m, 69 pts
-[    46s] nenmatsu-nenshi-sanpo: 3493 m, 69 pts
-[    65s] nihonbashi-shichifukujin: 3798 m, 74 pts
-[    66s] updated 4 routes
+[     0s] updated 0 routes
