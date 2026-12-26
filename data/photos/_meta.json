@@ -143,6 +143,18 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Hibiya_park.jpg/960px-Hibiya_park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 960
  },
+ "File:Hikanzakura.JPG": {
+  "artist": "",
+  "date": "",
+  "desc": "",
+  "h": 720,
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "ok": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Hikanzakura.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Hikanzakura.JPG/960px-Hikanzakura.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 960
+ },
  "File:Hikawa shrine moto-azabu 1.jpg": {
   "artist": "写真家 ( talk )",
   "date": "2010-12",
@@ -299,6 +311,18 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/KandaMyojinGate8837.jpg/960px-KandaMyojinGate8837.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 960
  },
+ "File:Kasama Inari-jinja(Nihonbashi-Hamachō, Chūō) 04.jpg": {
+  "artist": "Higa4",
+  "date": "2022-05-04 11:06:38",
+  "desc": "笠間稲荷神社",
+  "h": 720,
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "ok": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Kasama_Inari-jinja(Nihonbashi-Hamach%C5%8D,_Ch%C5%AB%C5%8D)_04.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Kasama_Inari-jinja%28Nihonbashi-Hamach%C5%8D%2C_Ch%C5%AB%C5%8D%29_04.jpg/960px-Kasama_Inari-jinja%28Nihonbashi-Hamach%C5%8D%2C_Ch%C5%AB%C5%8D%29_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 960
+ },
  "File:Kikyo-mon Gate, Imperial Palace, Tokyo.jpg": {
   "artist": "Ray in Manila",
   "date": "2018-04-24 13:12:17",
@@ -309,6 +333,42 @@
   "ok": true,
   "page": "https://commons.wikimedia.org/wiki/File:Kikyo-mon_Gate,_Imperial_Palace,_Tokyo.jpg",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Kikyo-mon_Gate%2C_Imperial_Palace%2C_Tokyo.jpg/960px-Kikyo-mon_Gate%2C_Imperial_Palace%2C_Tokyo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 960
+ },
+ "File:Kitashinagawa shopping street 2009.JPG": {
+  "artist": "Kamemaru2000",
+  "date": "2009",
+  "desc": "Kitashinagawa shopping Street(Shinagawa,Tokyo)",
+  "h": 720,
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "ok": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Kitashinagawa_shopping_street_2009.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Kitashinagawa_shopping_street_2009.JPG/960px-Kitashinagawa_shopping_street_2009.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 960
+ },
+ "File:Koami jinja.jpg": {
+  "artist": "Beryllium Transistor",
+  "date": "2022-07-30",
+  "desc": "Koami jinja",
+  "h": 1092,
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "ok": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Koami_jinja.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Koami_jinja.jpg/960px-Koami_jinja.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 960
+ },
+ "File:Kujira-zuka 01.JPG": {
+  "artist": "あばさー",
+  "date": "2020-08-21",
+  "desc": "Kujirazuka at Kagata Shrine in Shinagawa Ward, Tokyo, Japan",
+  "h": 720,
+  "license": "Public domain",
+  "license_url": "",
+  "ok": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Kujira-zuka_01.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Kujira-zuka_01.JPG/960px-Kujira-zuka_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 960
  },
  "File:Kyoou-ji (Shinjuku).JPG": {
@@ -693,6 +753,18 @@
   "ok": true,
   "page": "https://commons.wikimedia.org/wiki/File:Tokyo_Station_Marunouchi_Building_Night_view1_201912.jpg",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Tokyo_Station_Marunouchi_Building_Night_view1_201912.jpg/960px-Tokyo_Station_Marunouchi_Building_Night_view1_201912.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 960
+ },
+ "File:Tokyo Suitengu 201604b.jpg": {
+  "artist": "tak1701d",
+  "date": "Taken on 26 April 2016",
+  "desc": "Suitengū shrine in Chūō, Tokyo",
+  "h": 720,
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "ok": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Tokyo_Suitengu_201604b.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Tokyo_Suitengu_201604b.jpg/960px-Tokyo_Suitengu_201604b.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 960
  },
  "File:Tomioka Hachiman-gu 201708.jpg": {
