@@ -1,9 +1,10 @@
-name: 日次更新の自動公開
+name: 自動マージと公開
 
 # 村山さんの決定（2026-12-14）: 日次更新はテストに合格したら人のレビューなしで公開する。
 # Claude の日次運用は daily/YYYY-MM-DD ブランチに push して PR を作るだけ。
 # ここで品質チェック（テスト）が通ったら自動でマージし、公開ワークフローを起動する。
 # テストに落ちた PR はマージせずに残す（翌日の運用で直す）。
+# 村山さんの決定（2026-12-27）: Claude が作る claude/ ブランチの PR も、テスト合格で毎回自動マージする。
 on:
   pull_request:
     types: [opened, synchronize, reopened]
@@ -20,7 +21,7 @@ concurrency:
 
 jobs:
   merge:
-    if: startsWith(github.head_ref, 'daily/') && github.event.pull_request.head.repo.full_name == github.repository
+    if: (startsWith(github.head_ref, 'daily/') || startsWith(github.head_ref, 'claude/')) && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

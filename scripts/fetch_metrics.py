@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Search Console と GA4 の数字を取ってきて ops/data/ に保存する（GitHub Actions から毎日実行）。
 
-環境変数:
+環境変数（認証はどちらか一方）:
+  GOOGLE_OAUTH_CLIENT_ID / GOOGLE_OAUTH_CLIENT_SECRET / GOOGLE_OAUTH_REFRESH_TOKEN
+                  村山さんの Google アカウントで一度だけ許可して得た読み取り専用の更新トークン（優先）
   GOOGLE_SA_KEY   サービスアカウントの JSON 鍵（中身そのもの）
   GSC_SITE_URL    例 https://walk.terasu.jpn.com/
   GA4_PROPERTY_ID 例 123456789（未設定なら GA4 は取らない）
@@ -20,6 +22,7 @@ import sys
 from pathlib import Path
 from urllib.parse import quote
 
+from google.oauth2 import credentials as user_credentials
 from google.oauth2 import service_account
 from google.auth.transport.requests import AuthorizedSession
 
@@ -29,9 +32,16 @@ SCOPES = ["https://www.googleapis.com/auth/webmasters.readonly",
 
 
 def session():
+    cid = os.environ.get("GOOGLE_OAUTH_CLIENT_ID", "").strip()
+    secret = os.environ.get("GOOGLE_OAUTH_CLIENT_SECRET", "").strip()
+    refresh = os.environ.get("GOOGLE_OAUTH_REFRESH_TOKEN", "").strip()
+    if cid and secret and refresh:
+        cred = user_credentials.Credentials(None, refresh_token=refresh, client_id=cid, client_secret=secret,
+                                            token_uri="https://oauth2.googleapis.com/token", scopes=SCOPES)
+        return AuthorizedSession(cred)
     key = os.environ.get("GOOGLE_SA_KEY", "").strip()
     if not key:
-        sys.exit("GOOGLE_SA_KEY が未設定なので取得をとばします")
+        sys.exit("認証情報が未設定なので取得をとばします")
     cred = service_account.Credentials.from_service_account_info(json.loads(key), scopes=SCOPES)
     return AuthorizedSession(cred)
 

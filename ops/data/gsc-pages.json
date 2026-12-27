@@ -1,0 +1,58 @@
+{
+"fetched_at": "2026-12-27T03:21:20+00:00",
+"gsc_range": [
+"2026-11-28",
+"2026-12-25"
+],
+"rows": [
+{
+"page": "https://walk.terasu.jpn.com/",
+"clicks": 9,
+"impressions": 645,
+"ctr": 0.014,
+"position": 9.6
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/osaki-shinagawa/",
+"clicks": 1,
+"impressions": 317,
+"ctr": 0.0032,
+"position": 6.5
+},
+{
+"page": "https://walk.terasu.jpn.com/taito-shichifukujin-kurabe/",
+"clicks": 1,
+"impressions": 11,
+"ctr": 0.0909,
+"position": 8.4
+},
+{
+"page": "https://walk.terasu.jpn.com/c/tokyo-sanpo/",
+"clicks": 0,
+"impressions": 2,
+"ctr": 0,
+"position": 32.5
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/komagome-sugamo/",
+"clicks": 0,
+"impressions": 151,
+"ctr": 0,
+"position": 6.9
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/nippori-nishi-nippori/",
+"clicks": 0,
+"impressions": 259,
+"ctr": 0,
+"position": 7.4
+},
+{
+"page": "https://walk.terasu.jpn.com/sitemap/",
+"clicks": 0,
+"impressions": 2,
+"ctr": 0,
+"position": 7.5
+}
+]
+}
