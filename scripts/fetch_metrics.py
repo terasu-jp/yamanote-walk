@@ -13,15 +13,18 @@
   ops/data/gsc-pages.json 直近28日のページ別合計
   ops/data/ga4-28d.json   直近28日のページ別PV
   ops/data/history.csv    日別の合計（1日1行、追記）
+  ops/data/index.json     サイトマップの各ページが Google に登録されているか（URL 検査 API、読み取りのみ）
 """
 import csv
 import datetime as dt
 import json
 import os
+import re
 import sys
 from pathlib import Path
 from urllib.parse import quote
 
+import requests
 from google.oauth2 import credentials as user_credentials
 from google.oauth2 import service_account
 from google.auth.transport.requests import AuthorizedSession
@@ -68,6 +71,21 @@ def ga4(s, prop, start, end, dims, metrics):
     return rows
 
 
+def inspect(s, site):
+    """公開中のサイトマップの全 URL について、Google への登録状況を調べる。"""
+    xml = requests.get(site.rstrip("/") + "/sitemap.xml", timeout=30)  # 自分のサイトには認証トークンを送らない
+    xml.raise_for_status()
+    rows = []
+    for url in re.findall(r"<loc>(.*?)</loc>", xml.text):
+        r = s.post("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+                   json={"inspectionUrl": url, "siteUrl": site, "languageCode": "ja"})
+        r.raise_for_status()
+        st = r.json().get("inspectionResult", {}).get("indexStatusResult", {})
+        rows.append({"page": url, "verdict": st.get("verdict", ""), "state": st.get("coverageState", ""),
+                     "last_crawl": st.get("lastCrawlTime", ""), "google_canonical": st.get("googleCanonical", "")})
+    return rows
+
+
 def main():
     s = session()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -110,6 +128,13 @@ def main():
         w.writeheader()
         for d in sorted(old):
             w.writerow({c: old[d].get(c, "") for c in cols})
+    try:  # 登録状況が取れなくても、ほかの数字は保存する
+        idx = inspect(s, site)
+        (OUT / "index.json").write_text(json.dumps({"fetched_at": summary["fetched_at"], "rows": idx}, ensure_ascii=False, indent=0),
+                                        encoding="utf-8")
+        print(f"登録済み {sum(r['verdict'] == 'PASS' for r in idx)} / {len(idx)} ページ")
+    except Exception as e:  # noqa: BLE001
+        print(f"登録状況は取得できませんでした: {type(e).__name__}")
     print(f"GSC {len(rows)} 行, ページ {len(pages)}, GA4 {'あり' if prop else 'なし'}")
 
 
