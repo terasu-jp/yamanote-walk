@@ -59,22 +59,47 @@ class Site:
         self.pages = []
         self.cats = json.loads((ROOT / "data" / "categories.json").read_text(encoding="utf-8"))
         self.cat = {c["slug"]: c for c in self.cats}
+        self.kukan = self.load_kukan()
+        self.walks_km = [self.walk_km(i) for i in range(self.n)]
+        self.walk_total = sum(self.walks_km)
         self.articles = self.load_articles()
         self.art = {a["slug"]: a for a in self.articles}
 
     # ---------- データの計算 ----------
+    def load_kukan(self):
+        """content/kukan/{a}-{b}.html があれば、その区間ページの「ルート・注意・寄り道・休憩」をくわしい本文に差し替える。
+
+        メタ情報の walk は、主な道順の地図（data/walks）の名前。歩く距離をその地図の道のりにそろえる。
+        """
+        out = {}
+        for f in sorted((ROOT / "content" / "kukan").glob("*.html")):
+            head, body = f.read_text(encoding="utf-8").split("\n---\n", 1)
+            meta = dict(line.split(": ", 1) for line in head.strip().splitlines())
+            meta["body"] = body
+            meta["sources_list"] = [tuple(x.strip() for x in src.split("|", 1)) for src in meta["sources"].split(";;")]
+            out[f.stem] = meta
+        return out
+
+    def walk_km(self, i):
+        """歩く距離（km）。道順を調べた区間は地図の道のり、ほかは営業キロからの見積もり。"""
+        a, b = self.st[i], self.st[(i + 1) % self.n]
+        k = self.kukan.get(f'{a["slug"]}-{b["slug"]}')
+        route = walkmap.load_route(k["walk"]) if k else None
+        return route["distance_m"] / 1000 if route else a["km_next"] * self.factor
+
     def seg(self, i):
         """内回り順で i 番目の駅から次の駅までの区間"""
         a, b = self.st[i], self.st[(i + 1) % self.n]
         km = a["km_next"]
-        walk = km * self.factor
-        cum_before = sum(s["km_next"] for s in self.st[:i])
+        walk = self.walks_km[i]
+        cum_before = sum(self.walks_km[:i])
         return {"i": i, "a": a, "b": b, "km": km, "walk": walk,
                 "path": f'/kukan/{a["slug"]}-{b["slug"]}/',
                 "min4": walk / 4 * 60, "min5": walk / 5 * 60,
                 "steps": walk * 1000 / self.cfg["stride_m"],
                 "kcal": 3.0 * self.cfg["weight_kg"] * (walk / 4) * 1.05,
-                "cum_before": cum_before, "cum_after": cum_before + km}
+                "cum_before": cum_before, "cum_after": cum_before + walk,
+                "detail": self.kukan.get(f'{a["slug"]}-{b["slug"]}')}
 
     def load_articles(self):
         arts = []
@@ -98,6 +123,10 @@ class Site:
     def latest(self, n, exclude_category=None):
         arts = [a for a in self.guides() if a["category"] != exclude_category]
         return sorted(arts, key=lambda a: (a["published"], a["slug"]), reverse=True)[:n]
+
+    def last_update(self):
+        """新着一覧が載るページ（トップ・サイトマップ）の更新日。記事か区間ページを最後に直した日。"""
+        return max([a["checked"] for a in self.articles] + [d["checked"] for d in self.kukan.values()])
 
     # ---------- 共通部品 ----------
     def url(self, path):
@@ -278,12 +307,12 @@ class Site:
 
     # ---------- 各ページ ----------
     def build_home(self):
-        tw = self.total_km * self.factor
+        tw = self.walk_total
         rows = []
         for i in range(self.n):
             g = self.seg(i)
             rows.append(f'<tr><td>{i + 1}</td><td><a href="{self.url(g["path"])}">{esc(g["a"]["name"])} → {esc(g["b"]["name"])}</a></td>'
-                        f'<td>{g["walk"]:.1f}km</td><td>約{fmt_min(g["min4"])}</td><td>{g["cum_after"] * self.factor:.1f}km</td></tr>')
+                        f'<td>{g["walk"]:.1f}km</td><td>約{fmt_min(g["min4"])}</td><td>{g["cum_after"]:.1f}km</td></tr>')
         body = self.hero_banner(eager=True) + f"""
 <section class="hero">
 <div>
@@ -308,7 +337,7 @@ class Site:
 
 <section>
 <h2>30区間の距離と時間</h2>
-<p>東京駅から内回り（反時計回り）に回った場合の一覧です。歩く距離は営業キロの{self.factor}倍、時間は時速4kmで計算した目安です。区間名を押すと、その区間のルート・注意点・寄り道・休憩場所が見られます。</p>
+<p>東京駅から内回り（反時計回り）に回った場合の一覧です。歩く距離は営業キロの{self.factor}倍（道順を調べた区間は地図上の道のり）、時間は時速4kmで計算した目安です。区間名を押すと、その区間のルート・注意点・寄り道・休憩場所が見られます。</p>
 <div class="scroll"><table class="segtable"><thead><tr><th>#</th><th>区間</th><th>歩く距離</th><th>時間</th><th>累計</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 </section>
 
@@ -333,7 +362,7 @@ class Site:
         body += f'<script type="application/ld+json">{ld}</script>'
         self.page("/", self.cfg["site_home_title"],
                   "山手線を歩いて一周したい人のためのガイド。歩く距離は約43km、時間は休憩込みで12〜14時間が目安です。30区間ごとのルート、迷いやすい所、トイレと休憩、寄り道スポット、持ち物、分割プランをまとめています。",
-                  body, is_home=True)
+                  body, is_home=True, lastmod=self.last_update())
 
     def build_kukan_index(self):
         body = f"""<h1>山手線30区間の歩き方ガイド</h1>
@@ -411,8 +440,8 @@ class Site:
             a, b = g["a"], g["b"]
             prev, nxt = self.seg((i - 1) % self.n), self.seg((i + 1) % self.n)
             # 東京駅を朝7時に出て、休憩込みで時速3.5kmで進んだ場合の通過時刻
-            start_clock = 7 * 60 + g["cum_before"] * self.factor / 3.5 * 60
-            outer_cum = (self.total_km - g["cum_after"]) * self.factor
+            start_clock = 7 * 60 + g["cum_before"] / 3.5 * 60
+            outer_cum = self.walk_total - g["cum_after"]
             maps = ("https://www.google.com/maps/dir/?api=1&travelmode=walking"
                     f"&origin={quote(a['name'] + '駅')}&destination={quote(b['name'] + '駅')}")
             detours = "".join(f"<li>{esc(d)}</li>" for d in a["detour"])
@@ -426,30 +455,26 @@ class Site:
             title = f"{a['name']}駅から{b['name']}駅まで歩くと何分？距離とルート・寄り道"
             desc = (f"山手線の{a['name']}駅から{b['name']}駅までは、歩いて約{fmt_min(g['min4'])}（約{g['walk']:.1f}km）が目安です。"
                     f"ルートの選び方、注意点、寄り道スポット、休憩できる場所をまとめています。")
+            d = g["detail"]
+            checked = d["checked"] if d else self.cfg["facts_checked_on"]
+            if d:
+                title, desc = d["title"], d["description"]
             faq = [
                 (f"{a['name']}駅から{b['name']}駅まで歩くと何分かかりますか？",
                  f"約{g['walk']:.1f}kmで、普通の速さ（時速4km）なら約{fmt_min(g['min4'])}、早歩き（時速5km）なら約{fmt_min(g['min5'])}が目安です。信号待ちや寄り道をすると、もう少しかかります。"),
                 (f"{b['name']}駅から{a['name']}駅へ歩く場合も同じですか？",
                  "距離と時間は同じです。坂がある区間では、向きによって上りと下りが入れ替わります。"),
             ]
+            if d:  # くわしい本文にある質問は、構造化データにも入れる
+                faq += [(strip_tags(q), strip_tags(ans)) for q, ans in
+                        re.findall(r"<summary>(.*?)</summary>\s*(.*?)</details>", d["body"], re.S)]
             faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(ans)}</p></details>" for q, ans in faq)
-            body = f"""<article>
-<h1>{esc(a['name'])}駅から{esc(b['name'])}駅まで歩く</h1>
-<p class="meta">山手線 {esc(a['no'])} → {esc(b['no'])}｜内回り {i + 1}区間目</p>
-<div class="answer">
-<p class="big">徒歩 約{fmt_min(g['min4'])}<span>（約{g['walk']:.1f}km）</span></p>
-<dl class="facts">
-<div><dt>線路の距離</dt><dd>{g['km']}km</dd></div>
-<div><dt>普通の速さ（時速4km）</dt><dd>約{fmt_min(g['min4'])}</dd></div>
-<div><dt>早歩き（時速5km）</dt><dd>約{fmt_min(g['min5'])}</dd></div>
-<div><dt>歩数</dt><dd>約{round(g['steps'], -2):,.0f}歩</dd></div>
-<div><dt>消費カロリー</dt><dd>約{g['kcal']:.0f}kcal</dd></div>
-</dl>
-<p class="small">歩く距離は線路の距離の{self.factor}倍で見積もった目安です。歩数は歩幅70cm、カロリーは体重60kgで計算しています。</p>
-<p><a class="btn" href="{esc(maps)}" rel="noopener">Googleマップで徒歩ルートを開く</a></p>
-</div>
-{rank}
-<div class="two">
+            if d:
+                main = self.kukan_detail(f"{a['slug']}-{b['slug']}", d)
+                note = "歩く距離は、下の地図の道のりです。"
+                meta = f"｜内容の確認日：{jdate(checked)}"
+            else:
+                main = f"""<div class="two">
 <div>
 <h2>ルート</h2>
 <p>{esc(a['route'])}</p>
@@ -463,9 +488,28 @@ class Site:
 <ul>{detours}</ul>
 <h2>トイレ・休憩</h2>
 <p>{esc(a['rest'])}</p>
-<p class="small">トイレや休憩場所は、<a href="{self.url('/toilet/')}">トイレと休憩のガイド</a>もあわせてご覧ください。</p>
+<p class="small">トイレや休憩場所は、<a href="{self.url('/toilet/')}">トイレと休憩のガイド</a>もあわせてご覧ください。</p>"""
+                note = f"歩く距離は線路の距離の{self.factor}倍で見積もった目安です。"
+                meta = ""
+            body = f"""<article>
+<h1>{esc(a['name'])}駅から{esc(b['name'])}駅まで歩く</h1>
+<p class="meta">山手線 {esc(a['no'])} → {esc(b['no'])}｜内回り {i + 1}区間目{meta}</p>
+<div class="answer">
+<p class="big">徒歩 約{fmt_min(g['min4'])}<span>（約{g['walk']:.1f}km）</span></p>
+<dl class="facts">
+<div><dt>線路の距離</dt><dd>{g['km']}km</dd></div>
+<div><dt>普通の速さ（時速4km）</dt><dd>約{fmt_min(g['min4'])}</dd></div>
+<div><dt>早歩き（時速5km）</dt><dd>約{fmt_min(g['min5'])}</dd></div>
+<div><dt>歩数</dt><dd>約{round(g['steps'], -2):,.0f}歩</dd></div>
+<div><dt>消費カロリー</dt><dd>約{g['kcal']:.0f}kcal</dd></div>
+</dl>
+<p class="small">{note}歩数は歩幅70cm、カロリーは体重60kgで計算しています。</p>
+<p><a class="btn" href="{esc(maps)}" rel="noopener">Googleマップで徒歩ルートを開く</a></p>
+</div>
+{rank}
+{main}
 <h2>山手線一周の中での位置</h2>
-<p>東京駅から内回りで歩くと、この区間は{i + 1}番目で、歩き終えると累計で約{g['cum_after'] * self.factor:.1f}kmです。外回りで歩く場合は、{b['name']}駅から{a['name']}駅へ向かう{self.n - i}番目の区間で、累計約{outer_cum + g['walk']:.1f}km地点になります。</p>
+<p>東京駅から内回りで歩くと、この区間は{i + 1}番目で、歩き終えると累計で約{g['cum_after']:.1f}kmです。外回りで歩く場合は、{b['name']}駅から{a['name']}駅へ向かう{self.n - i}番目の区間で、累計約{outer_cum + g['walk']:.1f}km地点になります。</p>
 <p>朝7時に東京駅を出て内回りで一周する場合、休憩込みで時速3.5kmほどで進むと、この区間を歩き始めるのは<strong>{fmt_clock(start_clock)}ごろ</strong>です。</p>
 <h2>よくある質問</h2>
 <div class="faq">{faq_html}</div>
@@ -479,7 +523,7 @@ class Site:
 <h2>山手線一周の準備</h2>
 {self.guide_cards()}"""
             lds = [{"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
-                    "inLanguage": "ja", "datePublished": self.cfg["facts_checked_on"], "dateModified": self.cfg["facts_checked_on"],
+                    "inLanguage": "ja", "datePublished": self.cfg["facts_checked_on"], "dateModified": checked,
                     "image": f"{self.base_url}/og.png", "mainEntityOfPage": self.base_url + g["path"],
                     "author": {"@type": "Organization", "name": self.cfg["operator"]},
                     "publisher": {"@type": "Organization", "name": self.cfg["operator"]}},
@@ -487,7 +531,15 @@ class Site:
                        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]}]
             ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
             self.page(g["path"], title, desc, body + ld,
-                      crumbs=[("30区間ガイド", "/kukan/"), (f"{a['name']}→{b['name']}", g["path"])])
+                      crumbs=[("30区間ガイド", "/kukan/"), (f"{a['name']}→{b['name']}", g["path"])], lastmod=checked)
+
+    def kukan_detail(self, slug, d):
+        """くわしい区間ページの本文。FAQ は共通の「よくある質問」にまとめるので、本文からは外す。"""
+        body = re.sub(r"<details>.*?</details>\s*", "", d["body"], flags=re.S)
+        body = self.add_photos(f"kukan-{slug}", body)
+        body = re.sub(r"\{\{walk:([a-z0-9-]+)\}\}", lambda m: self.article_map(m.group(1)), body)
+        lis = "".join(f'<li><a href="{esc(u)}" rel="noopener">{esc(t)}</a></li>' for t, u in d["sources_list"])
+        return body + f'<h2>参考にした情報</h2><ul class="sources small">{lis}</ul>'
 
     def build_articles(self):
         contact = (f'<p>お問い合わせは<a href="{esc(self.cfg["contact_url"])}">こちら</a>から受け付けています。</p>'
@@ -597,7 +649,7 @@ class Site:
         self.page("/sitemap/", "サイトマップ", "山手線一周ウォークの全ページの一覧です。",
                   f"<h1>サイトマップ</h1><h2>30区間ガイド</h2>{self.seg_list()}"
                   + "".join(f'<h2>{esc(c["name"])}</h2>{self.guide_cards(category=c["slug"])}' for c in self.cats if self.guides(c["slug"])),
-                  crumbs=[("サイトマップ", "/sitemap/")])
+                  crumbs=[("サイトマップ", "/sitemap/")], lastmod=self.last_update())
         urls = "".join(f"<url><loc>{esc(self.base_url + p)}</loc><lastmod>{lm}</lastmod></url>"
                        for p, lm, idx in self.pages if idx)
         (DIST / "sitemap.xml").write_text(

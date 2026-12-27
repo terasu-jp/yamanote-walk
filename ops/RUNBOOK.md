@@ -22,7 +22,7 @@
 
 1. **状況を読む**
    - `ops/strategy.md`（方針）、`ops/backlog.json`（候補）、`ops/reports/` の直近7日分。
-   - `ops/data/history.csv`、`gsc-28d.json`、`gsc-pages.json`、`ga4-28d.json`（あれば）。数字がまだ無い・古い場合はその旨を日報に書き、backlog の優先度だけで決める。
+   - `ops/data/history.csv`、`gsc-28d.json`、`gsc-pages.json`、`ga4-28d.json`、`index.json`（各ページが Google に登録されているか。`verdict` が PASS なら登録済み）（あれば）。数字がまだ無い・古い場合はその旨を日報に書き、backlog の優先度だけで決める。
 2. **月曜日だけ: マクロ分析**（下の「週次の手順」）。
 3. **今日作るものを決める（ミクロ）**。次の順で 2〜3 本選ぶ。
    1. deadline が近い季節記事（締切の 14 日以内）
@@ -51,6 +51,13 @@
 - `ops/backlog.json` に新しい候補を 10〜20 件足し、優先度を付け直す。古い記事（checked が90日以上前）の再確認を update として入れる。
 - 新しいカテゴリが必要なら `data/categories.json` に追加する（記事が3本以上たまる見込みがあるときだけ）。
 - 週次の結論を日報の冒頭に書く。
+
+## 区間ページの加筆（2026-12-28〜）
+`content/kukan/{駅a}-{駅b}.html` を作ると、その区間ページの「ルート・注意・寄り道・休憩」がくわしい本文に替わる。URL は変わらない。見本は `osaki-shinagawa.html`。
+- メタ情報: `title`・`description`・`checked`・`walk`（主な道順の地図の名前）・`sources`。title と本文の距離は、`walk` の地図の `distance_m` に合わせる（ページの歩く距離・時間・歩数もこの値から計算される）。
+- 地図: `data/walks/{名前}.json` に地点を書き、本文の入れたい所に `{{walk:名前}}` と書く。駅から駅までの道順を2つくらべると、検索した人の「近い道は」「楽な道は」に答えられる。
+- 高低差は国土地理院の標高 API（WebFetch で `https://cyberjapandata2.gsi.go.jp/general/dem/scripts/getelevation.php?lon=..&lat=..&outtype=JSON`）で確かめられる。
+- 写真は `data/photos/kukan-{駅a}-{駅b}.json`。`<details>` の質問は、ページの下の「よくある質問」にまとめて表示される。
 
 ## 記事の形式
 `content/a-YYYY-MM-DD-{slug}.html` に保存する。先頭はメタ情報、`---` の行のあとが本文の HTML。

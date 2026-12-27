@@ -108,6 +108,36 @@ class ContentTest(unittest.TestCase):
                     self.assertTrue(p["file"].startswith("File:"), p)
                     self.assertTrue(p.get("caption") and p.get("at"), p)
 
+    def test_kukan_details(self):
+        """くわしい区間ページ（content/kukan）の形・出典・地図がそろっていること。"""
+        kukan_min = 1000  # 共通部分（距離・時間・FAQ など）のほかに書く、その区間だけの本文の下限
+        slugs = [s["slug"] for s in json.loads((ROOT / "data" / "stations.json").read_text(encoding="utf-8"))]
+        pairs = {f"{a}-{b}" for a, b in zip(slugs, slugs[1:] + slugs[:1])}
+        seen = {m[k] for _, m, _ in self.arts for k in ("title", "description")}
+        for f in sorted((ROOT / "content" / "kukan").glob("*.html")):
+            with self.subTest(f.name):
+                self.assertIn(f.stem, pairs)
+                head, body = f.read_text(encoding="utf-8").split("\n---\n", 1)
+                m = dict(line.split(": ", 1) for line in head.strip().splitlines())
+                self.assertTrue(20 <= len(m["title"]) <= 60, len(m["title"]))
+                self.assertTrue(60 <= len(m["description"]) <= 160, len(m["description"]))
+                for k in ("title", "description"):
+                    self.assertNotIn(m[k], seen)
+                    seen.add(m[k])
+                self.assertLessEqual(dt.date.fromisoformat(m["checked"]), dt.date.today() + dt.timedelta(days=1))
+                self.assertGreaterEqual(len(text_of(body)), kukan_min)
+                self.assertGreaterEqual(body.count("<h2"), MIN_H2)
+                srcs = m["sources"].split(";;")
+                self.assertGreaterEqual(len(srcs), MIN_SOURCES)
+                for x in srcs:
+                    self.assertRegex(x.split("|", 1)[1].strip(), r"^https://")
+                maps = re.findall(r"\{\{walk:([a-z0-9-]+)\}\}", body)
+                self.assertIn(m["walk"], maps)
+                for w in maps:
+                    self.assertTrue((ROOT / "data" / "walks" / f"{w}.json").exists(), w)
+                km = json.loads((ROOT / "data" / "routes" / f'{m["walk"]}.json').read_text(encoding="utf-8"))["distance_m"] / 1000
+                self.assertIn(f"{km:.1f}km", m["title"])
+
     def test_not_too_similar(self):
         g = {name: grams(text_of(body)) for name, _, body in self.arts}
         for name, _, _ in self.auto:
