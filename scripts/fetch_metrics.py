@@ -21,6 +21,7 @@ import json
 import os
 import re
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import quote
 
@@ -75,14 +76,17 @@ def inspect(s, site):
     """公開中のサイトマップの全 URL について、Google への登録状況を調べる。"""
     xml = requests.get(site.rstrip("/") + "/sitemap.xml", timeout=30)  # 自分のサイトには認証トークンを送らない
     xml.raise_for_status()
-    rows = []
-    for url in re.findall(r"<loc>(.*?)</loc>", xml.text):
+
+    def one(url):
         r = s.post("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
                    json={"inspectionUrl": url, "siteUrl": site, "languageCode": "ja"})
         r.raise_for_status()
         st = r.json().get("inspectionResult", {}).get("indexStatusResult", {})
-        rows.append({"page": url, "verdict": st.get("verdict", ""), "state": st.get("coverageState", ""),
-                     "last_crawl": st.get("lastCrawlTime", ""), "google_canonical": st.get("googleCanonical", "")})
+        return {"page": url, "verdict": st.get("verdict", ""), "state": st.get("coverageState", ""),
+                "last_crawl": st.get("lastCrawlTime", ""), "google_canonical": st.get("googleCanonical", "")}
+
+    with ThreadPoolExecutor(6) as ex:  # 1ページに数秒かかるので、並べて調べる（上限は1日2000件・1分600件）
+        rows = list(ex.map(one, re.findall(r"<loc>(.*?)</loc>", xml.text)))
     return rows
 
 
