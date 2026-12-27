@@ -1,0 +1,488 @@
+{
+"fetched_at": "2026-12-27T21:30:55+00:00",
+"rows": [
+{
+"page": "https://walk.terasu.jpn.com/",
+"verdict": "PASS",
+"state": "送信して登録されました",
+"last_crawl": "2026-12-14T03:18:46Z",
+"google_canonical": "https://walk.terasu.jpn.com/"
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/tokyo-kanda/",
+"verdict": "NEUTRAL",
+"state": "URL が Google に認識されていません",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/kanda-akihabara/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/akihabara-okachimachi/",
+"verdict": "NEUTRAL",
+"state": "URL が Google に認識されていません",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/okachimachi-ueno/",
+"verdict": "NEUTRAL",
+"state": "URL が Google に認識されていません",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/ueno-uguisudani/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/uguisudani-nippori/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/nippori-nishi-nippori/",
+"verdict": "PASS",
+"state": "送信して登録されました",
+"last_crawl": "2026-12-14T08:32:03Z",
+"google_canonical": "https://walk.terasu.jpn.com/kukan/nippori-nishi-nippori/"
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/nishi-nippori-tabata/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/tabata-komagome/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/komagome-sugamo/",
+"verdict": "PASS",
+"state": "送信して登録されました",
+"last_crawl": "2026-12-14T04:06:15Z",
+"google_canonical": "https://walk.terasu.jpn.com/kukan/komagome-sugamo/"
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/sugamo-otsuka/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/otsuka-ikebukuro/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/ikebukuro-mejiro/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/mejiro-takadanobaba/",
+"verdict": "NEUTRAL",
+"state": "URL が Google に認識されていません",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/takadanobaba-shin-okubo/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/shin-okubo-shinjuku/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/shinjuku-yoyogi/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/yoyogi-harajuku/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/harajuku-shibuya/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/shibuya-ebisu/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/ebisu-meguro/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/meguro-gotanda/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/gotanda-osaki/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/osaki-shinagawa/",
+"verdict": "PASS",
+"state": "送信して登録されました",
+"last_crawl": "2026-12-14T03:50:56Z",
+"google_canonical": "https://walk.terasu.jpn.com/kukan/osaki-shinagawa/"
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/shinagawa-takanawa-gateway/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/takanawa-gateway-tamachi/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/tamachi-hamamatsucho/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/hamamatsucho-shimbashi/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/shimbashi-yurakucho/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/yurakucho-tokyo/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kyori-jikan/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/route/",
+"verdict": "NEUTRAL",
+"state": "URL が Google に認識されていません",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/mochimono/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/toilet/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/bunkatsu/",
+"verdict": "NEUTRAL",
+"state": "URL が Google に認識されていません",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kisetsu/",
+"verdict": "NEUTRAL",
+"state": "URL が Google に認識されていません",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kotsu/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/faq/",
+"verdict": "NEUTRAL",
+"state": "URL が Google に認識されていません",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kokyo-isshu/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/marunouchi-illumination/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/illumination-hashigo/",
+"verdict": "NEUTRAL",
+"state": "URL が Google に認識されていません",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/kokyo-higashigyoen/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/hatsumode-kanda-nezu/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/nenmatsu-nenshi-sanpo/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/shogatsu-teien-komagome/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/yanesen-sanpo/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/yanaka-shichifukujin/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/asakusa-shichifukujin/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/shitaya-shichifukujin/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/sumida-shichifukujin/",
+"verdict": "NEUTRAL",
+"state": "URL が Google に認識されていません",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/ippan-sanga-2027/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/taito-shichifukujin-kurabe/",
+"verdict": "PASS",
+"state": "送信して登録されました",
+"last_crawl": "2026-12-23T21:25:16Z",
+"google_canonical": "https://walk.terasu.jpn.com/taito-shichifukujin-kurabe/"
+},
+{
+"page": "https://walk.terasu.jpn.com/meguro-yamanote-shichifukujin/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/shinjuku-yamanote-shichifukujin/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/shichifukujin-tokyo/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/tokai-shichifukujin/",
+"verdict": "NEUTRAL",
+"state": "URL が Google に認識されていません",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/bairinzaka-ume/",
+"verdict": "PASS",
+"state": "送信して登録されました",
+"last_crawl": "2026-12-26T05:29:59Z",
+"google_canonical": "https://walk.terasu.jpn.com/bairinzaka-ume/"
+},
+{
+"page": "https://walk.terasu.jpn.com/minato-shichifukujin/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/ebara-jinja-kanhizakura/",
+"verdict": "PASS",
+"state": "送信して登録されました",
+"last_crawl": "2026-12-27T04:58:59Z",
+"google_canonical": "https://walk.terasu.jpn.com/ebara-jinja-kanhizakura/"
+},
+{
+"page": "https://walk.terasu.jpn.com/nihonbashi-shichifukujin/",
+"verdict": "PASS",
+"state": "送信して登録されました",
+"last_crawl": "2026-12-27T03:09:07Z",
+"google_canonical": "https://walk.terasu.jpn.com/nihonbashi-shichifukujin/"
+},
+{
+"page": "https://walk.terasu.jpn.com/about/",
+"verdict": "NEUTRAL",
+"state": "URL が Google に認識されていません",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/privacy/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/c/yamanote/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/c/tokyo-sanpo/",
+"verdict": "PASS",
+"state": "送信して登録されました",
+"last_crawl": "2026-12-23T20:22:19Z",
+"google_canonical": "https://walk.terasu.jpn.com/c/tokyo-sanpo/"
+},
+{
+"page": "https://walk.terasu.jpn.com/c/kisetsu-sanpo/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/checker/",
+"verdict": "NEUTRAL",
+"state": "検出 - インデックス未登録",
+"last_crawl": "",
+"google_canonical": ""
+},
+{
+"page": "https://walk.terasu.jpn.com/sitemap/",
+"verdict": "PASS",
+"state": "送信して登録されました",
+"last_crawl": "2026-12-23T04:24:44Z",
+"google_canonical": "https://walk.terasu.jpn.com/sitemap/"
+}
+]
+}
