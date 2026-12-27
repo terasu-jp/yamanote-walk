@@ -119,6 +119,18 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Fukagawa_Shinmei-gu_2015.jpg/960px-Fukagawa_Shinmei-gu_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 960
  },
+ "File:Gotenyama hills overview 2009.JPG": {
+  "artist": "Kamemaru2000",
+  "date": "2009",
+  "desc": "Gotenyama Trust City in Kita-Shinagawa, Shingawa Ward, Tokyo, Japan",
+  "h": 1280,
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "ok": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Gotenyama_hills_overview_2009.JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Gotenyama_hills_overview_2009.JPG/960px-Gotenyama_hills_overview_2009.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 960
+ },
  "File:Hibiya Park in autumn 2.jpg": {
   "artist": "Kakidai",
   "date": "2016-11-22",
@@ -501,6 +513,30 @@
   "ok": true,
   "page": "https://commons.wikimedia.org/wiki/File:Ninomaru_Grove,_East_Gardens_of_the_Imperial_Palace_-_Tokyo,_Japan_-_DSC09017.JPG",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Ninomaru_Grove%2C_East_Gardens_of_the_Imperial_Palace_-_Tokyo%2C_Japan_-_DSC09017.JPG/960px-Ninomaru_Grove%2C_East_Gardens_of_the_Imperial_Palace_-_Tokyo%2C_Japan_-_DSC09017.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 960
+ },
+ "File:Nippori-Fujimi-zaka (Nishi-Nippori, Arakawa) 07.jpg": {
+  "artist": "Higa4",
+  "date": "2022-04-17 14:06:56",
+  "desc": "日暮里富士見坂",
+  "h": 720,
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "ok": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Nippori-Fujimi-zaka_(Nishi-Nippori,_Arakawa)_07.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Nippori-Fujimi-zaka_%28Nishi-Nippori%2C_Arakawa%29_07.jpg/960px-Nippori-Fujimi-zaka_%28Nishi-Nippori%2C_Arakawa%29_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 960
+ },
+ "File:Nishi-Nippori Station.jpg": {
+  "artist": "yamauchi from Tokyo, Japan",
+  "date": "2009-03-16 00:03",
+  "desc": "Nishi-Nippori Station in Arakawa, Tokyo , Japan.",
+  "h": 677,
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "ok": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Nishi-Nippori_Station.jpg",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/36/Nishi-Nippori_Station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
   "w": 960
  },
  "File:Ootori jinja.JPG": {
