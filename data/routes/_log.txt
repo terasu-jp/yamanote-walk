@@ -1,1 +1,5 @@
-[     0s] updated 0 routes
+[     9s] nippori-nishi-nippori-rute: 680 m, 14 pts
+[    22s] nippori-nishi-nippori-suwadai: 927 m, 21 pts
+[    35s] osaki-shinagawa-gotenyama: 1880 m, 35 pts
+[    45s] osaki-shinagawa-heitan: 2959 m, 40 pts
+[    46s] updated 4 routes
