@@ -1,23 +1,28 @@
 {
-"fetched_at": "2026-12-27T23:14:50+00:00",
+"fetched_at": "2026-12-28T21:18:52+00:00",
 "gsc_range": [
-"2026-11-28",
-"2026-12-25"
-],
-"ga4_range": [
 "2026-11-29",
 "2026-12-26"
+],
+"ga4_range": [
+"2026-11-30",
+"2026-12-27"
 ],
 "rows": [
 {
 "pagePath": "/",
-"screenPageViews": 74,
-"activeUsers": 37
+"screenPageViews": 76,
+"activeUsers": 39
 },
 {
 "pagePath": "/kukan/tokyo-kanda/",
-"screenPageViews": 11,
-"activeUsers": 6
+"screenPageViews": 12,
+"activeUsers": 7
+},
+{
+"pagePath": "/route/",
+"screenPageViews": 8,
+"activeUsers": 7
 },
 {
 "pagePath": "/shitaya-shichifukujin/",
@@ -35,11 +40,6 @@
 "activeUsers": 5
 },
 {
-"pagePath": "/route/",
-"screenPageViews": 6,
-"activeUsers": 6
-},
-{
 "pagePath": "/toilet/",
 "screenPageViews": 6,
 "activeUsers": 3
@@ -50,18 +50,28 @@
 "activeUsers": 3
 },
 {
+"pagePath": "/kotsu/",
+"screenPageViews": 4,
+"activeUsers": 4
+},
+{
+"pagePath": "/kukan/akihabara-okachimachi/",
+"screenPageViews": 4,
+"activeUsers": 3
+},
+{
 "pagePath": "/kukan/kanda-akihabara/",
 "screenPageViews": 4,
 "activeUsers": 2
 },
 {
-"pagePath": "/kukan/shibuya-ebisu/",
+"pagePath": "/kukan/osaki-shinagawa/",
 "screenPageViews": 4,
-"activeUsers": 3
+"activeUsers": 4
 },
 {
-"pagePath": "/kotsu/",
-"screenPageViews": 3,
+"pagePath": "/kukan/shibuya-ebisu/",
+"screenPageViews": 4,
 "activeUsers": 3
 },
 {
@@ -70,19 +80,9 @@
 "activeUsers": 1
 },
 {
-"pagePath": "/kukan/akihabara-okachimachi/",
-"screenPageViews": 3,
-"activeUsers": 2
-},
-{
 "pagePath": "/kukan/nippori-nishi-nippori/",
 "screenPageViews": 3,
 "activeUsers": 2
-},
-{
-"pagePath": "/kukan/osaki-shinagawa/",
-"screenPageViews": 3,
-"activeUsers": 3
 },
 {
 "pagePath": "/kyori-jikan/",
@@ -108,6 +108,11 @@
 "pagePath": "/kukan/ueno-uguisudani/",
 "screenPageViews": 2,
 "activeUsers": 2
+},
+{
+"pagePath": "/bunkatsu/",
+"screenPageViews": 1,
+"activeUsers": 1
 },
 {
 "pagePath": "/c/yamanote/",
@@ -145,12 +150,22 @@
 "activeUsers": 1
 },
 {
+"pagePath": "/kukan/shinjuku-yoyogi/",
+"screenPageViews": 1,
+"activeUsers": 1
+},
+{
 "pagePath": "/marunouchi-illumination/",
 "screenPageViews": 1,
 "activeUsers": 1
 },
 {
 "pagePath": "/nenmatsu-nenshi-sanpo/",
+"screenPageViews": 1,
+"activeUsers": 1
+},
+{
+"pagePath": "/nihonbashi-shichifukujin/",
 "screenPageViews": 1,
 "activeUsers": 1
 },

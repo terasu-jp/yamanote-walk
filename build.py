@@ -325,8 +325,8 @@ class Site:
 
 <section>
 <h2>山手線一周を歩くと、何キロ・何時間？</h2>
-<p>山手線の線路の長さ（営業キロ）は<strong>{self.total_km}km</strong>です。歩くと信号待ちや回り道が入るため、実際に歩く距離は<strong>40〜46km</strong>ほどになります。完歩した人の記録では、歩いている時間だけで8〜10時間、食事や休憩を入れると<strong>12〜14時間</strong>かかっています。朝7時ごろに出発すると、夜7〜9時ごろに一周できる計算です。</p>
-<p>くわしくは<a href="{self.url('/kyori-jikan/')}">距離・時間・歩数・カロリーのまとめ</a>をご覧ください。</p>
+<p>山手線の線路の長さ（営業キロ）は<strong>{self.total_km}km</strong>です。歩くと信号待ちや回り道が入るため、実際に歩く距離は<strong>40〜46km</strong>ほどになります。公開されている8つの完歩記録では、動いている時間が8〜11時間半でした。食事や休憩を入れると<strong>12〜14時間</strong>が目安です。朝7時ごろに出発すると、夜7〜9時ごろに一周できる計算です。</p>
+<p>完歩した8人の距離とタイム、歩数、カロリー、駅ごとの通過時刻は<a href="{self.url('/kyori-jikan/')}">山手線一周は徒歩で何時間？距離・時間・歩数のまとめ</a>でくらべています。</p>
 </section>
 
 <section>
@@ -559,6 +559,8 @@ class Site:
                 # 冒頭の要約（lead）のすぐあとに地図を入れる
                 m = re.search(r"</p>", body)
                 body = body[:m.end()] + amap + body[m.end():] if m else amap + body
+            if "{{legs}}" in body:
+                body = body.replace("{{legs}}", self.legs_html())
             if "{{plans}}" in body:
                 body = body.replace("{{plans}}", self.plans_html())
             is_guide = a["order"] < 50
@@ -598,6 +600,20 @@ class Site:
                     f'{self.guide_cards(arts=arts)}<h2>ほかのテーマ</h2>{self.cat_cards()}')
             self.page(f'/c/{c["slug"]}/', c["title"], c["description"], body,
                       crumbs=[(c["name"], f'/c/{c["slug"]}/')], lastmod=max(a["checked"] for a in arts))
+
+    def legs_html(self):
+        """東京駅から内回りで歩いたときの、主な駅までの距離・時間・通過時刻の表。"""
+        stops = ["ueno", "nippori", "ikebukuro", "shinjuku", "shibuya", "shinagawa", "tokyo"]
+        idx = {s["slug"]: i for i, s in enumerate(self.st)}
+        rows, prev = [], 0
+        for slug in stops:
+            k = idx[slug] or self.n
+            leg, cum = sum(self.walks_km[prev:k]), sum(self.walks_km[:k])
+            rows.append(f'<tr><td>{esc(self.st[prev]["name"])} → {esc(self.st[k % self.n]["name"])}</td><td>約{leg:.1f}km</td>'
+                        f'<td>約{fmt_min(leg / 4 * 60)}</td><td>約{cum:.1f}km・{fmt_clock(7 * 60 + cum / 3.5 * 60)}ごろ</td></tr>')
+            prev = k
+        return ('<table><thead><tr><th>区間</th><th>距離</th><th>歩く時間</th><th>累計・着く時刻</th></tr></thead>'
+                f'<tbody>{"".join(rows)}</tbody></table>')
 
     def plans_html(self):
         out = []

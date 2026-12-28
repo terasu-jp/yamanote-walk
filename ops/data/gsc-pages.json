@@ -1,51 +1,65 @@
 {
-"fetched_at": "2026-12-27T23:14:50+00:00",
+"fetched_at": "2026-12-28T21:18:52+00:00",
 "gsc_range": [
-"2026-11-28",
-"2026-12-25"
+"2026-11-29",
+"2026-12-26"
 ],
 "rows": [
 {
 "page": "https://walk.terasu.jpn.com/",
-"clicks": 9,
-"impressions": 645,
-"ctr": 0.014,
-"position": 9.6
+"clicks": 12,
+"impressions": 705,
+"ctr": 0.017,
+"position": 9.4
+},
+{
+"page": "https://walk.terasu.jpn.com/taito-shichifukujin-kurabe/",
+"clicks": 2,
+"impressions": 32,
+"ctr": 0.0625,
+"position": 8.3
 },
 {
 "page": "https://walk.terasu.jpn.com/kukan/osaki-shinagawa/",
 "clicks": 1,
-"impressions": 317,
-"ctr": 0.0032,
+"impressions": 347,
+"ctr": 0.0029,
 "position": 6.5
 },
 {
-"page": "https://walk.terasu.jpn.com/taito-shichifukujin-kurabe/",
-"clicks": 1,
-"impressions": 11,
-"ctr": 0.0909,
-"position": 8.4
+"page": "https://walk.terasu.jpn.com/bairinzaka-ume/",
+"clicks": 0,
+"impressions": 4,
+"ctr": 0,
+"position": 8
 },
 {
 "page": "https://walk.terasu.jpn.com/c/tokyo-sanpo/",
 "clicks": 0,
-"impressions": 2,
+"impressions": 4,
 "ctr": 0,
-"position": 32.5
+"position": 20.8
 },
 {
 "page": "https://walk.terasu.jpn.com/kukan/komagome-sugamo/",
 "clicks": 0,
-"impressions": 151,
+"impressions": 159,
 "ctr": 0,
-"position": 6.9
+"position": 7.0
 },
 {
 "page": "https://walk.terasu.jpn.com/kukan/nippori-nishi-nippori/",
 "clicks": 0,
-"impressions": 259,
+"impressions": 277,
 "ctr": 0,
-"position": 7.4
+"position": 7.3
+},
+{
+"page": "https://walk.terasu.jpn.com/nihonbashi-shichifukujin/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 7
 },
 {
 "page": "https://walk.terasu.jpn.com/sitemap/",
