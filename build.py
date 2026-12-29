@@ -338,6 +338,7 @@ class Site:
 <section>
 <h2>30区間の距離と時間</h2>
 <p>東京駅から内回り（反時計回り）に回った場合の一覧です。歩く距離は営業キロの{self.factor}倍（道順を調べた区間は地図上の道のり）、時間は時速4kmで計算した目安です。区間名を押すと、その区間のルート・注意点・寄り道・休憩場所が見られます。</p>
+<p>スマホの地図アプリで歩く人は、<a href="{self.url('/route/')}">山手線一周の徒歩ルートと地図（8つのGoogleマップ）</a>をどうぞ。歩いた人が迷った場所もまとめています。</p>
 <div class="scroll"><table class="segtable"><thead><tr><th>#</th><th>区間</th><th>歩く距離</th><th>時間</th><th>累計</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 </section>
 
@@ -561,6 +562,8 @@ class Site:
                 body = body[:m.end()] + amap + body[m.end():] if m else amap + body
             if "{{legs}}" in body:
                 body = body.replace("{{legs}}", self.legs_html())
+            if "{{gmaps}}" in body:
+                body = body.replace("{{gmaps}}", self.gmaps_html())
             if "{{plans}}" in body:
                 body = body.replace("{{plans}}", self.plans_html())
             is_guide = a["order"] < 50
@@ -613,6 +616,24 @@ class Site:
                         f'<td>約{fmt_min(leg / 4 * 60)}</td><td>約{cum:.1f}km・{fmt_clock(7 * 60 + cum / 3.5 * 60)}ごろ</td></tr>')
             prev = k
         return ('<table><thead><tr><th>区間</th><th>距離</th><th>歩く時間</th><th>累計・着く時刻</th></tr></thead>'
+                f'<tbody>{"".join(rows)}</tbody></table>')
+
+    def gmaps_html(self):
+        """一周を8つに分けて、Googleマップの徒歩ルートで開くリンクの表。
+
+        スマホのブラウザでは経由地が3つまでなので、4区間ずつに分ける。
+        """
+        cuts = [0, 4, 8, 12, 16, 20, 24, 28, 30]
+        rows = []
+        for n, (i, j) in enumerate(zip(cuts, cuts[1:]), 1):
+            names = [self.st[k % self.n]["name"] for k in range(i, j + 1)]
+            km = sum(self.walks_km[i:j])
+            url = ("https://www.google.com/maps/dir/?api=1&travelmode=walking"
+                   f"&origin={quote(names[0] + '駅')}&destination={quote(names[-1] + '駅')}"
+                   f"&waypoints={quote('|'.join(x + '駅' for x in names[1:-1]))}")
+            rows.append(f'<tr><td><a href="{esc(url)}" rel="noopener">{n}. {esc(names[0])} → {esc(names[-1])}</a></td>'
+                        f'<td>{esc("、".join(names[1:-1]))}</td><td>約{km:.1f}km</td><td>約{fmt_min(km / 4 * 60)}</td></tr>')
+        return ('<table><thead><tr><th>地図を開く</th><th>通る駅</th><th>距離</th><th>歩く時間</th></tr></thead>'
                 f'<tbody>{"".join(rows)}</tbody></table>')
 
     def plans_html(self):
