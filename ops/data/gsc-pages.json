@@ -1,72 +1,79 @@
 {
-"fetched_at": "2026-12-28T21:18:52+00:00",
+"fetched_at": "2026-12-29T02:36:23+00:00",
 "gsc_range": [
-"2026-11-29",
-"2026-12-26"
+"2026-11-30",
+"2026-12-27"
 ],
 "rows": [
 {
 "page": "https://walk.terasu.jpn.com/",
-"clicks": 12,
-"impressions": 705,
-"ctr": 0.017,
-"position": 9.4
+"clicks": 13,
+"impressions": 770,
+"ctr": 0.0169,
+"position": 9.3
+},
+{
+"page": "https://walk.terasu.jpn.com/kukan/osaki-shinagawa/",
+"clicks": 2,
+"impressions": 372,
+"ctr": 0.0054,
+"position": 6.5
 },
 {
 "page": "https://walk.terasu.jpn.com/taito-shichifukujin-kurabe/",
 "clicks": 2,
-"impressions": 32,
-"ctr": 0.0625,
-"position": 8.3
-},
-{
-"page": "https://walk.terasu.jpn.com/kukan/osaki-shinagawa/",
-"clicks": 1,
-"impressions": 347,
-"ctr": 0.0029,
-"position": 6.5
+"impressions": 45,
+"ctr": 0.0444,
+"position": 8.2
 },
 {
 "page": "https://walk.terasu.jpn.com/bairinzaka-ume/",
-"clicks": 0,
-"impressions": 4,
-"ctr": 0,
-"position": 8
+"clicks": 1,
+"impressions": 15,
+"ctr": 0.0667,
+"position": 6.5
+},
+{
+"page": "https://walk.terasu.jpn.com/nihonbashi-shichifukujin/",
+"clicks": 1,
+"impressions": 16,
+"ctr": 0.0625,
+"position": 12.3
 },
 {
 "page": "https://walk.terasu.jpn.com/c/tokyo-sanpo/",
 "clicks": 0,
-"impressions": 4,
+"impressions": 12,
 "ctr": 0,
-"position": 20.8
+"position": 19.1
+},
+{
+"page": "https://walk.terasu.jpn.com/ebara-jinja-kanhizakura/",
+"clicks": 0,
+"impressions": 2,
+"ctr": 0,
+"position": 9
 },
 {
 "page": "https://walk.terasu.jpn.com/kukan/komagome-sugamo/",
 "clicks": 0,
-"impressions": 159,
+"impressions": 169,
 "ctr": 0,
 "position": 7.0
 },
 {
 "page": "https://walk.terasu.jpn.com/kukan/nippori-nishi-nippori/",
 "clicks": 0,
-"impressions": 277,
+"impressions": 308,
 "ctr": 0,
-"position": 7.3
-},
-{
-"page": "https://walk.terasu.jpn.com/nihonbashi-shichifukujin/",
-"clicks": 0,
-"impressions": 1,
-"ctr": 0,
-"position": 7
+"position": 7.4
 },
 {
 "page": "https://walk.terasu.jpn.com/sitemap/",
 "clicks": 0,
-"impressions": 2,
+"impressions": 4,
 "ctr": 0,
-"position": 7.5
+"position": 8
 }
 ]
 }

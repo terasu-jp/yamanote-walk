@@ -1,18 +1,18 @@
 {
-"fetched_at": "2026-12-28T21:18:52+00:00",
+"fetched_at": "2026-12-29T02:36:23+00:00",
 "gsc_range": [
-"2026-11-29",
-"2026-12-26"
-],
-"ga4_range": [
 "2026-11-30",
 "2026-12-27"
+],
+"ga4_range": [
+"2026-12-01",
+"2026-12-28"
 ],
 "rows": [
 {
 "pagePath": "/",
-"screenPageViews": 76,
-"activeUsers": 39
+"screenPageViews": 77,
+"activeUsers": 40
 },
 {
 "pagePath": "/kukan/tokyo-kanda/",
@@ -46,18 +46,18 @@
 },
 {
 "pagePath": "/checker/",
-"screenPageViews": 4,
-"activeUsers": 3
+"screenPageViews": 5,
+"activeUsers": 4
+},
+{
+"pagePath": "/kukan/akihabara-okachimachi/",
+"screenPageViews": 5,
+"activeUsers": 4
 },
 {
 "pagePath": "/kotsu/",
 "screenPageViews": 4,
 "activeUsers": 4
-},
-{
-"pagePath": "/kukan/akihabara-okachimachi/",
-"screenPageViews": 4,
-"activeUsers": 3
 },
 {
 "pagePath": "/kukan/kanda-akihabara/",
@@ -90,6 +90,11 @@
 "activeUsers": 3
 },
 {
+"pagePath": "/taito-shichifukujin-kurabe/",
+"screenPageViews": 3,
+"activeUsers": 3
+},
+{
 "pagePath": "/about/",
 "screenPageViews": 2,
 "activeUsers": 2
@@ -108,6 +113,11 @@
 "pagePath": "/kukan/ueno-uguisudani/",
 "screenPageViews": 2,
 "activeUsers": 2
+},
+{
+"pagePath": "/bairinzaka-ume/",
+"screenPageViews": 1,
+"activeUsers": 1
 },
 {
 "pagePath": "/bunkatsu/",
@@ -166,11 +176,6 @@
 },
 {
 "pagePath": "/nihonbashi-shichifukujin/",
-"screenPageViews": 1,
-"activeUsers": 1
-},
-{
-"pagePath": "/taito-shichifukujin-kurabe/",
 "screenPageViews": 1,
 "activeUsers": 1
 }

@@ -1,17 +1,17 @@
 {
-"fetched_at": "2026-12-28T21:18:52+00:00",
+"fetched_at": "2026-12-29T02:36:23+00:00",
 "gsc_range": [
-"2026-11-29",
-"2026-12-26"
+"2026-11-30",
+"2026-12-27"
 ],
 "rows": [
 {
 "query": "大崎駅から品川駅 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/osaki-shinagawa/",
 "clicks": 1,
-"impressions": 35,
-"ctr": 0.0286,
-"position": 5.3
+"impressions": 36,
+"ctr": 0.0278,
+"position": 5.4
 },
 {
 "query": "山手線 ウォーキング マップ",
@@ -46,6 +46,14 @@
 "position": 3
 },
 {
+"query": "下谷 七福神 巡り 2027",
+"page": "https://walk.terasu.jpn.com/taito-shichifukujin-kurabe/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 6
+},
+{
 "query": "下谷七福神 2027",
 "page": "https://walk.terasu.jpn.com/taito-shichifukujin-kurabe/",
 "clicks": 0,
@@ -65,7 +73,7 @@
 "query": "台東区 七福神巡り",
 "page": "https://walk.terasu.jpn.com/taito-shichifukujin-kurabe/",
 "clicks": 0,
-"impressions": 3,
+"impressions": 4,
 "ctr": 0,
 "position": 8
 },
@@ -73,7 +81,7 @@
 "query": "品川 大崎 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/osaki-shinagawa/",
 "clicks": 0,
-"impressions": 15,
+"impressions": 16,
 "ctr": 0,
 "position": 7.5
 },
@@ -81,7 +89,7 @@
 "query": "品川から大崎 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/osaki-shinagawa/",
 "clicks": 0,
-"impressions": 20,
+"impressions": 22,
 "ctr": 0,
 "position": 8.4
 },
@@ -97,23 +105,23 @@
 "query": "品川駅から大崎駅 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/osaki-shinagawa/",
 "clicks": 0,
-"impressions": 30,
+"impressions": 33,
 "ctr": 0,
-"position": 8
+"position": 8.1
 },
 {
 "query": "大崎 品川 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/osaki-shinagawa/",
 "clicks": 0,
-"impressions": 13,
+"impressions": 14,
 "ctr": 0,
-"position": 6.2
+"position": 6.1
 },
 {
 "query": "大崎から品川 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/osaki-shinagawa/",
 "clicks": 0,
-"impressions": 11,
+"impressions": 14,
 "ctr": 0,
 "position": 6
 },
@@ -153,7 +161,7 @@
 "query": "山手ウォーク",
 "page": "https://walk.terasu.jpn.com/",
 "clicks": 0,
-"impressions": 2,
+"impressions": 3,
 "ctr": 0,
 "position": 6
 },
@@ -188,6 +196,14 @@
 "impressions": 1,
 "ctr": 0,
 "position": 20
+},
+{
+"query": "山手線 一周 地図",
+"page": "https://walk.terasu.jpn.com/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 29
 },
 {
 "query": "山手線 一周 時間",
@@ -406,6 +422,14 @@
 "position": 28.8
 },
 {
+"query": "山手線一周 歩き 地図",
+"page": "https://walk.terasu.jpn.com/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 21
+},
+{
 "query": "山手線一周 歩き 時間",
 "page": "https://walk.terasu.jpn.com/",
 "clicks": 0,
@@ -486,20 +510,28 @@
 "position": 7.8
 },
 {
+"query": "散歩 東京",
+"page": "https://walk.terasu.jpn.com/c/tokyo-sanpo/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 93
+},
+{
 "query": "日暮里 から西日暮里 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/nippori-nishi-nippori/",
 "clicks": 0,
-"impressions": 8,
+"impressions": 9,
 "ctr": 0,
-"position": 6.9
+"position": 6.8
 },
 {
 "query": "日暮里 西日暮里",
 "page": "https://walk.terasu.jpn.com/kukan/nippori-nishi-nippori/",
 "clicks": 0,
-"impressions": 3,
+"impressions": 6,
 "ctr": 0,
-"position": 10.7
+"position": 11.2
 },
 {
 "query": "日暮里 西日暮里 徒歩",
@@ -513,31 +545,31 @@
 "query": "日暮里 西日暮里 距離",
 "page": "https://walk.terasu.jpn.com/kukan/nippori-nishi-nippori/",
 "clicks": 0,
-"impressions": 22,
+"impressions": 23,
 "ctr": 0,
-"position": 6.6
+"position": 6.5
 },
 {
 "query": "日暮里から西日暮里",
 "page": "https://walk.terasu.jpn.com/kukan/nippori-nishi-nippori/",
 "clicks": 0,
-"impressions": 16,
+"impressions": 17,
 "ctr": 0,
-"position": 9.8
+"position": 9.9
 },
 {
 "query": "日暮里から西日暮里 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/nippori-nishi-nippori/",
 "clicks": 0,
-"impressions": 20,
+"impressions": 25,
 "ctr": 0,
-"position": 7.0
+"position": 6.9
 },
 {
 "query": "日暮里と西日暮里",
 "page": "https://walk.terasu.jpn.com/kukan/nippori-nishi-nippori/",
 "clicks": 0,
-"impressions": 3,
+"impressions": 5,
 "ctr": 0,
 "position": 8
 },
@@ -585,9 +617,33 @@
 "query": "日暮里駅から西日暮里駅 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/nippori-nishi-nippori/",
 "clicks": 0,
-"impressions": 9,
+"impressions": 11,
 "ctr": 0,
 "position": 5.4
+},
+{
+"query": "日本橋 七福神",
+"page": "https://walk.terasu.jpn.com/nihonbashi-shichifukujin/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 100
+},
+{
+"query": "東京 七福神 巡り 人形",
+"page": "https://walk.terasu.jpn.com/nihonbashi-shichifukujin/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 9
+},
+{
+"query": "東京散步路線",
+"page": "https://walk.terasu.jpn.com/c/tokyo-sanpo/",
+"clicks": 0,
+"impressions": 2,
+"ctr": 0,
+"position": 8
 },
 {
 "query": "東京神田秋葉原御徒町上野鶯谷日暮里西日暮里田端駒込巣鴨大塚池袋目白高田馬場新大久保新宿代々木原宿渋谷恵比寿目黒五反田大崎品川高輪ゲートウェイ田町浜松町新橋有楽町",
@@ -617,9 +673,9 @@
 "query": "西日暮里 日暮里 距離",
 "page": "https://walk.terasu.jpn.com/kukan/nippori-nishi-nippori/",
 "clicks": 0,
-"impressions": 4,
+"impressions": 5,
 "ctr": 0,
-"position": 8.2
+"position": 8.6
 },
 {
 "query": "西日暮里から日暮里 徒歩",
@@ -673,7 +729,7 @@
 "query": "駒込から巣鴨 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/komagome-sugamo/",
 "clicks": 0,
-"impressions": 15,
+"impressions": 16,
 "ctr": 0,
 "position": 6.4
 },
@@ -697,9 +753,9 @@
 "query": "駒込駅から巣鴨駅 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/komagome-sugamo/",
 "clicks": 0,
-"impressions": 11,
+"impressions": 17,
 "ctr": 0,
-"position": 7.2
+"position": 7.5
 }
 ]
 }
