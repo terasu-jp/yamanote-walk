@@ -1,3 +1,1 @@
-[     9s] shinagawa-takanawa-gateway-dai1keihin: 950 m, 15 pts
-[    22s] shinagawa-takanawa-gateway-takanawadai: 2920 m, 64 pts
-[    23s] updated 2 routes
+[     0s] updated 0 routes
