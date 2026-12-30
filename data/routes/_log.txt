@@ -1,1 +1,3 @@
-[     0s] updated 0 routes
+[    12s] tabata-komagome-ginza: 1987 m, 38 pts
+[    23s] tabata-komagome-kinmichi: 1782 m, 48 pts
+[    24s] updated 2 routes
