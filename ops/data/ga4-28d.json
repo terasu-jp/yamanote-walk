@@ -1,26 +1,31 @@
 {
-"fetched_at": "2026-12-29T21:18:41+00:00",
+"fetched_at": "2026-12-30T00:57:08+00:00",
 "gsc_range": [
-"2026-11-30",
-"2026-12-27"
-],
-"ga4_range": [
 "2026-12-01",
 "2026-12-28"
+],
+"ga4_range": [
+"2026-12-02",
+"2026-12-29"
 ],
 "rows": [
 {
 "pagePath": "/",
-"screenPageViews": 77,
-"activeUsers": 40
+"screenPageViews": 81,
+"activeUsers": 43
 },
 {
 "pagePath": "/kukan/tokyo-kanda/",
-"screenPageViews": 12,
-"activeUsers": 7
+"screenPageViews": 14,
+"activeUsers": 8
 },
 {
 "pagePath": "/route/",
+"screenPageViews": 8,
+"activeUsers": 7
+},
+{
+"pagePath": "/shichifukujin-tokyo/",
 "screenPageViews": 8,
 "activeUsers": 7
 },
@@ -31,8 +36,8 @@
 },
 {
 "pagePath": "/asakusa-shichifukujin/",
-"screenPageViews": 6,
-"activeUsers": 6
+"screenPageViews": 7,
+"activeUsers": 7
 },
 {
 "pagePath": "/mochimono/",
@@ -45,6 +50,11 @@
 "activeUsers": 3
 },
 {
+"pagePath": "/yanaka-shichifukujin/",
+"screenPageViews": 6,
+"activeUsers": 2
+},
+{
 "pagePath": "/checker/",
 "screenPageViews": 5,
 "activeUsers": 4
@@ -53,6 +63,16 @@
 "pagePath": "/kukan/akihabara-okachimachi/",
 "screenPageViews": 5,
 "activeUsers": 4
+},
+{
+"pagePath": "/kukan/osaki-shinagawa/",
+"screenPageViews": 5,
+"activeUsers": 5
+},
+{
+"pagePath": "/bairinzaka-ume/",
+"screenPageViews": 4,
+"activeUsers": 3
 },
 {
 "pagePath": "/kotsu/",
@@ -65,12 +85,22 @@
 "activeUsers": 2
 },
 {
-"pagePath": "/kukan/osaki-shinagawa/",
+"pagePath": "/kukan/nippori-nishi-nippori/",
+"screenPageViews": 4,
+"activeUsers": 3
+},
+{
+"pagePath": "/kukan/shibuya-ebisu/",
+"screenPageViews": 4,
+"activeUsers": 3
+},
+{
+"pagePath": "/kukan/ueno-uguisudani/",
 "screenPageViews": 4,
 "activeUsers": 4
 },
 {
-"pagePath": "/kukan/shibuya-ebisu/",
+"pagePath": "/taito-shichifukujin-kurabe/",
 "screenPageViews": 4,
 "activeUsers": 3
 },
@@ -80,7 +110,7 @@
 "activeUsers": 1
 },
 {
-"pagePath": "/kukan/nippori-nishi-nippori/",
+"pagePath": "/kukan/nishi-nippori-tabata/",
 "screenPageViews": 3,
 "activeUsers": 2
 },
@@ -90,7 +120,7 @@
 "activeUsers": 3
 },
 {
-"pagePath": "/taito-shichifukujin-kurabe/",
+"pagePath": "/nihonbashi-shichifukujin/",
 "screenPageViews": 3,
 "activeUsers": 3
 },
@@ -100,9 +130,24 @@
 "activeUsers": 2
 },
 {
-"pagePath": "/kukan/nishi-nippori-tabata/",
+"pagePath": "/c/tokyo-sanpo/",
 "screenPageViews": 2,
 "activeUsers": 1
+},
+{
+"pagePath": "/ebara-jinja-kanhizakura/",
+"screenPageViews": 2,
+"activeUsers": 2
+},
+{
+"pagePath": "/ippan-sanga-2027/",
+"screenPageViews": 2,
+"activeUsers": 2
+},
+{
+"pagePath": "/kukan/shinjuku-yoyogi/",
+"screenPageViews": 2,
+"activeUsers": 2
 },
 {
 "pagePath": "/kukan/tabata-komagome/",
@@ -110,14 +155,9 @@
 "activeUsers": 2
 },
 {
-"pagePath": "/kukan/ueno-uguisudani/",
+"pagePath": "/minato-shichifukujin/",
 "screenPageViews": 2,
 "activeUsers": 2
-},
-{
-"pagePath": "/bairinzaka-ume/",
-"screenPageViews": 1,
-"activeUsers": 1
 },
 {
 "pagePath": "/bunkatsu/",
@@ -126,11 +166,6 @@
 },
 {
 "pagePath": "/c/yamanote/",
-"screenPageViews": 1,
-"activeUsers": 1
-},
-{
-"pagePath": "/ippan-sanga-2027/",
 "screenPageViews": 1,
 "activeUsers": 1
 },
@@ -160,7 +195,7 @@
 "activeUsers": 1
 },
 {
-"pagePath": "/kukan/shinjuku-yoyogi/",
+"pagePath": "/kukan/uguisudani-nippori/",
 "screenPageViews": 1,
 "activeUsers": 1
 },
@@ -175,7 +210,7 @@
 "activeUsers": 1
 },
 {
-"pagePath": "/nihonbashi-shichifukujin/",
+"pagePath": "/shinjuku-yamanote-shichifukujin/",
 "screenPageViews": 1,
 "activeUsers": 1
 }
