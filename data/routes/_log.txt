@@ -1,5 +1,2 @@
-[    14s] nishi-nippori-tabata-bunshimura: 1632 m, 38 pts
-[    24s] nishi-nippori-tabata-takadai: 905 m, 13 pts
-[    35s] tabata-komagome-fumikiri: 1576 m, 29 pts
-[    46s] tabata-komagome-ginza: 1913 m, 31 pts
-[    47s] updated 4 routes
+[    13s] nishi-nippori-tabata-bunshimura: 1508 m, 34 pts
+[    14s] updated 1 routes
