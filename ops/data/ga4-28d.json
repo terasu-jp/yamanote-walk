@@ -1,12 +1,12 @@
 {
-"fetched_at": "2026-12-30T21:18:33+00:00",
+"fetched_at": "2026-12-31T00:39:50+00:00",
 "gsc_range": [
-"2026-12-01",
-"2026-12-28"
-],
-"ga4_range": [
 "2026-12-02",
 "2026-12-29"
+],
+"ga4_range": [
+"2026-12-03",
+"2026-12-30"
 ],
 "rows": [
 {
@@ -15,17 +15,22 @@
 "activeUsers": 43
 },
 {
+"pagePath": "/shichifukujin-tokyo/",
+"screenPageViews": 19,
+"activeUsers": 12
+},
+{
+"pagePath": "/ippan-sanga-2027/",
+"screenPageViews": 15,
+"activeUsers": 12
+},
+{
 "pagePath": "/kukan/tokyo-kanda/",
-"screenPageViews": 14,
+"screenPageViews": 15,
 "activeUsers": 8
 },
 {
 "pagePath": "/route/",
-"screenPageViews": 8,
-"activeUsers": 7
-},
-{
-"pagePath": "/shichifukujin-tokyo/",
 "screenPageViews": 8,
 "activeUsers": 7
 },
@@ -38,6 +43,36 @@
 "pagePath": "/asakusa-shichifukujin/",
 "screenPageViews": 7,
 "activeUsers": 7
+},
+{
+"pagePath": "/taito-shichifukujin-kurabe/",
+"screenPageViews": 7,
+"activeUsers": 6
+},
+{
+"pagePath": "/kukan/akihabara-okachimachi/",
+"screenPageViews": 6,
+"activeUsers": 5
+},
+{
+"pagePath": "/kukan/kanda-akihabara/",
+"screenPageViews": 6,
+"activeUsers": 3
+},
+{
+"pagePath": "/kukan/nippori-nishi-nippori/",
+"screenPageViews": 6,
+"activeUsers": 4
+},
+{
+"pagePath": "/kukan/osaki-shinagawa/",
+"screenPageViews": 6,
+"activeUsers": 5
+},
+{
+"pagePath": "/kukan/shibuya-ebisu/",
+"screenPageViews": 6,
+"activeUsers": 4
 },
 {
 "pagePath": "/mochimono/",
@@ -60,12 +95,7 @@
 "activeUsers": 4
 },
 {
-"pagePath": "/kukan/akihabara-okachimachi/",
-"screenPageViews": 5,
-"activeUsers": 4
-},
-{
-"pagePath": "/kukan/osaki-shinagawa/",
+"pagePath": "/kukan/ueno-uguisudani/",
 "screenPageViews": 5,
 "activeUsers": 5
 },
@@ -80,27 +110,17 @@
 "activeUsers": 4
 },
 {
-"pagePath": "/kukan/kanda-akihabara/",
+"pagePath": "/kukan/ikebukuro-mejiro/",
 "screenPageViews": 4,
 "activeUsers": 2
 },
 {
-"pagePath": "/kukan/nippori-nishi-nippori/",
+"pagePath": "/kukan/nishi-nippori-tabata/",
 "screenPageViews": 4,
 "activeUsers": 3
 },
 {
-"pagePath": "/kukan/shibuya-ebisu/",
-"screenPageViews": 4,
-"activeUsers": 3
-},
-{
-"pagePath": "/kukan/ueno-uguisudani/",
-"screenPageViews": 4,
-"activeUsers": 4
-},
-{
-"pagePath": "/taito-shichifukujin-kurabe/",
+"pagePath": "/kukan/tabata-komagome/",
 "screenPageViews": 4,
 "activeUsers": 3
 },
@@ -110,9 +130,19 @@
 "activeUsers": 1
 },
 {
-"pagePath": "/kukan/nishi-nippori-tabata/",
+"pagePath": "/kukan/otsuka-ikebukuro/",
 "screenPageViews": 3,
 "activeUsers": 2
+},
+{
+"pagePath": "/kukan/shimbashi-yurakucho/",
+"screenPageViews": 3,
+"activeUsers": 1
+},
+{
+"pagePath": "/kukan/shinjuku-yoyogi/",
+"screenPageViews": 3,
+"activeUsers": 3
 },
 {
 "pagePath": "/kyori-jikan/",
@@ -140,17 +170,52 @@
 "activeUsers": 2
 },
 {
-"pagePath": "/ippan-sanga-2027/",
+"pagePath": "/kukan/ebisu-meguro/",
+"screenPageViews": 2,
+"activeUsers": 1
+},
+{
+"pagePath": "/kukan/gotanda-osaki/",
+"screenPageViews": 2,
+"activeUsers": 1
+},
+{
+"pagePath": "/kukan/komagome-sugamo/",
+"screenPageViews": 2,
+"activeUsers": 1
+},
+{
+"pagePath": "/kukan/mejiro-takadanobaba/",
 "screenPageViews": 2,
 "activeUsers": 2
 },
 {
-"pagePath": "/kukan/shinjuku-yoyogi/",
+"pagePath": "/kukan/shinagawa-takanawa-gateway/",
+"screenPageViews": 2,
+"activeUsers": 1
+},
+{
+"pagePath": "/kukan/sugamo-otsuka/",
+"screenPageViews": 2,
+"activeUsers": 1
+},
+{
+"pagePath": "/kukan/tamachi-hamamatsucho/",
+"screenPageViews": 2,
+"activeUsers": 1
+},
+{
+"pagePath": "/kukan/uguisudani-nippori/",
 "screenPageViews": 2,
 "activeUsers": 2
 },
 {
-"pagePath": "/kukan/tabata-komagome/",
+"pagePath": "/kukan/yoyogi-harajuku/",
+"screenPageViews": 2,
+"activeUsers": 1
+},
+{
+"pagePath": "/marunouchi-illumination/",
 "screenPageViews": 2,
 "activeUsers": 2
 },
@@ -170,12 +235,22 @@
 "activeUsers": 1
 },
 {
-"pagePath": "/kukan/ikebukuro-mejiro/",
+"pagePath": "/hatsumode-kanda-nezu/",
 "screenPageViews": 1,
 "activeUsers": 1
 },
 {
-"pagePath": "/kukan/mejiro-takadanobaba/",
+"pagePath": "/illumination-hashigo/",
+"screenPageViews": 1,
+"activeUsers": 1
+},
+{
+"pagePath": "/kukan/hamamatsucho-shimbashi/",
+"screenPageViews": 1,
+"activeUsers": 1
+},
+{
+"pagePath": "/kukan/meguro-gotanda/",
 "screenPageViews": 1,
 "activeUsers": 1
 },
@@ -185,22 +260,12 @@
 "activeUsers": 1
 },
 {
-"pagePath": "/kukan/otsuka-ikebukuro/",
-"screenPageViews": 1,
-"activeUsers": 1
-},
-{
 "pagePath": "/kukan/shin-okubo-shinjuku/",
 "screenPageViews": 1,
 "activeUsers": 1
 },
 {
-"pagePath": "/kukan/uguisudani-nippori/",
-"screenPageViews": 1,
-"activeUsers": 1
-},
-{
-"pagePath": "/marunouchi-illumination/",
+"pagePath": "/kukan/yurakucho-tokyo/",
 "screenPageViews": 1,
 "activeUsers": 1
 },
@@ -211,6 +276,16 @@
 },
 {
 "pagePath": "/shinjuku-yamanote-shichifukujin/",
+"screenPageViews": 1,
+"activeUsers": 1
+},
+{
+"pagePath": "/shogatsu-teien-komagome/",
+"screenPageViews": 1,
+"activeUsers": 1
+},
+{
+"pagePath": "/tokai-shichifukujin/",
 "screenPageViews": 1,
 "activeUsers": 1
 }
