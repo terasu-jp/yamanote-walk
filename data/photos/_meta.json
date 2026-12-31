@@ -23,6 +23,18 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Azabu-J%C5%ABban_2018a.jpg/960px-Azabu-J%C5%ABban_2018a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 960
  },
+ "File:Bank of Japan 2010.jpg": {
+  "artist": "Wiiii",
+  "date": "2010",
+  "desc": "Bank of Japan, Chuo-ku Tokyo Japan, designed by Kingo Tatsuno in 1896.",
+  "h": 700,
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "ok": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Bank_of_Japan_2010.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Bank_of_Japan_2010.jpg/960px-Bank_of_Japan_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 960
+ },
  "File:Bishamonten (Zenkokuji) Kagurazaka.jpg": {
   "artist": "Kabacchi",
   "date": "2009-08-06",
@@ -491,6 +503,18 @@
   "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/50/Meguro-fudou-hondou.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
   "w": 960
  },
+ "File:Meguro-gawa, Ōsaki 01.jpg": {
+  "artist": "Jonas Neergaard-Nielsen from Tokyo, Japan",
+  "date": "2011-04-04 09:13",
+  "desc": "A view upstream of the Meguro River from Onari Bridge in Ōsaki, Minato-ku, Tokyo .",
+  "h": 640,
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "ok": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Meguro-gawa,_%C5%8Csaki_01.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Meguro-gawa%2C_%C5%8Csaki_01.jpg/960px-Meguro-gawa%2C_%C5%8Csaki_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 960
+ },
  "File:Mejiro and plum blossoms at the Imperial Palace East Gardens; February 2020 (01).jpg": {
   "artist": "Big Ben in Japan",
   "date": "2020-02-11 12:52:17",
@@ -537,6 +561,54 @@
   "ok": true,
   "page": "https://commons.wikimedia.org/wiki/File:Nezu_Shrine_2010.jpg",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Nezu_Shrine_2010.jpg/960px-Nezu_Shrine_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 960
+ },
+ "File:Nihonbashi 12.jpg": {
+  "artist": "Aimaimyi",
+  "date": "2010-01-01",
+  "desc": "Nihonbashi is bridge located in Chuo , Tokyo , Japan .",
+  "h": 720,
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "ok": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Nihonbashi_12.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Nihonbashi_12.jpg/960px-Nihonbashi_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 960
+ },
+ "File:Nihonbashi Bridge (5765349567).jpg": {
+  "artist": "Utagawa Hiroshige",
+  "date": "between circa 1840 and circa 1842 date Q",
+  "desc": "Accession Number: 1965.92.1 Display Artist: Utagawa Hiroshige Display Title: Nihonbashi Bridge Series Title: \"Fifty-three Stations on the Tokaido Road, known as \"\"Kyoka Tokaido\"\"\" Suite Name: Tokaido gojusantsugi Creation Date: 1838-1840 Medium: Woodblock Height: 6 1/8 in. Width: 8 1/4 in. Display D",
+  "h": 702,
+  "license": "Public domain",
+  "license_url": "",
+  "ok": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Nihonbashi_Bridge_(5765349567).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Nihonbashi_Bridge_%285765349567%29.jpg/960px-Nihonbashi_Bridge_%285765349567%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 960
+ },
+ "File:Nihonbashi Kirin Statue.jpg": {
+  "artist": "Phlizz",
+  "date": "2020-01-30 16:37:48",
+  "desc": "One of the statues of the mythical Kirin guarding the Nihonbashi bridge in Tokyo.",
+  "h": 640,
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "ok": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Nihonbashi_Kirin_Statue.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Nihonbashi_Kirin_Statue.jpg/960px-Nihonbashi_Kirin_Statue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 960
+ },
+ "File:Nihonbashi bridge.jpg": {
+  "artist": "Utagawa Hiroshige, published by Kawaguchiya Shōzō",
+  "date": "1842-01-01",
+  "desc": "This is an 1839-1842 painting by Utagawa Hiroshige of Tokyo's Nihonbashi Bridge, located on the Tokaido road. The painting was published by Kawaguchiya Shōzō",
+  "h": 598,
+  "license": "Public domain",
+  "license_url": "",
+  "ok": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Nihonbashi_bridge.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Nihonbashi_bridge.jpg/960px-Nihonbashi_bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 960
  },
  "File:Ninomaru Grove, East Gardens of the Imperial Palace - Tokyo, Japan - DSC09017.JPG": {
@@ -861,6 +933,18 @@
   "ok": true,
   "page": "https://commons.wikimedia.org/wiki/File:Tokakuji_temple_tabata_kita_2015a.jpg",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Tokakuji_temple_tabata_kita_2015a.jpg/960px-Tokakuji_temple_tabata_kita_2015a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 960
+ },
+ "File:Tokiwa Bridge (Nihonbashi River) 200921e.jpg": {
+  "artist": "江戸村のとくぞう",
+  "date": "Taken on 21 September 2020, 15:15:02",
+  "desc": "常盤橋 (日本橋川)",
+  "h": 641,
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "ok": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Tokiwa_Bridge_(Nihonbashi_River)_200921e.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Tokiwa_Bridge_%28Nihonbashi_River%29_200921e.jpg/960px-Tokiwa_Bridge_%28Nihonbashi_River%29_200921e.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 960
  },
  "File:Tokyo Midtown Hibiya-16.jpg": {
