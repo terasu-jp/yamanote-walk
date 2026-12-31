@@ -1,5 +1,2 @@
-[    10s] gotanda-osaki-megurogawa: 995 m, 27 pts
-[    20s] gotanda-osaki-yamatedori: 1113 m, 31 pts
-[    31s] tokyo-kanda-ichikokubashi: 1731 m, 48 pts
-[    42s] tokyo-kanda-nihonbashi: 1732 m, 30 pts
-[    43s] updated 4 routes
+[    10s] tokyo-kanda-shintokiwabashi: 1196 m, 29 pts
+[    11s] updated 1 routes
