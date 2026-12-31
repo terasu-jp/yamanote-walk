@@ -1,3 +1,5 @@
-[    12s] tabata-komagome-ginza: 1987 m, 38 pts
-[    23s] tabata-komagome-kinmichi: 1782 m, 48 pts
-[    24s] updated 2 routes
+[    11s] gotanda-osaki-megurogawa: 1006 m, 28 pts
+[    22s] gotanda-osaki-yamatedori: 1141 m, 33 pts
+[    32s] tokyo-kanda-ichikokubashi: 1547 m, 41 pts
+[    44s] tokyo-kanda-nihonbashi: 1760 m, 39 pts
+[    45s] updated 4 routes
