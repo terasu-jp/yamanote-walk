@@ -1,2 +1,1 @@
-[    10s] tokyo-kanda-shintokiwabashi: 1196 m, 29 pts
-[    11s] updated 1 routes
+[     0s] updated 0 routes
