@@ -1,5 +1,1 @@
-[    10s] ebisu-meguro-chijo: 1875 m, 26 pts
-[    19s] ebisu-meguro-skywalk: 1645 m, 20 pts
-[    30s] shibuya-ebisu-meijidori: 1690 m, 32 pts
-[    43s] shibuya-ebisu-shibuyagawa: 1624 m, 40 pts
-[    44s] updated 4 routes
+[     0s] updated 0 routes
