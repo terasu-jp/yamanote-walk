@@ -1,51 +1,66 @@
 {
-"fetched_at": "2026-12-31T21:18:39+00:00",
+"fetched_at": "2027-01-01T00:56:23+00:00",
 "gsc_range": [
-"2026-12-02",
-"2026-12-29"
-],
-"ga4_range": [
 "2026-12-03",
 "2026-12-30"
+],
+"ga4_range": [
+"2026-12-04",
+"2026-12-31"
 ],
 "rows": [
 {
 "pagePath": "/",
-"screenPageViews": 81,
-"activeUsers": 43
+"screenPageViews": 90,
+"activeUsers": 47
 },
 {
 "pagePath": "/shichifukujin-tokyo/",
-"screenPageViews": 19,
-"activeUsers": 12
+"screenPageViews": 31,
+"activeUsers": 22
 },
 {
 "pagePath": "/ippan-sanga-2027/",
-"screenPageViews": 15,
-"activeUsers": 12
+"screenPageViews": 27,
+"activeUsers": 20
 },
 {
 "pagePath": "/kukan/tokyo-kanda/",
-"screenPageViews": 15,
-"activeUsers": 8
+"screenPageViews": 17,
+"activeUsers": 10
 },
 {
 "pagePath": "/route/",
-"screenPageViews": 8,
-"activeUsers": 7
-},
-{
-"pagePath": "/shitaya-shichifukujin/",
-"screenPageViews": 8,
-"activeUsers": 8
+"screenPageViews": 10,
+"activeUsers": 9
 },
 {
 "pagePath": "/asakusa-shichifukujin/",
-"screenPageViews": 7,
-"activeUsers": 7
+"screenPageViews": 9,
+"activeUsers": 9
+},
+{
+"pagePath": "/shitaya-shichifukujin/",
+"screenPageViews": 9,
+"activeUsers": 9
 },
 {
 "pagePath": "/taito-shichifukujin-kurabe/",
+"screenPageViews": 8,
+"activeUsers": 7
+},
+{
+"pagePath": "/yanaka-shichifukujin/",
+"screenPageViews": 8,
+"activeUsers": 4
+},
+{
+"pagePath": "/kukan/kanda-akihabara/",
+"screenPageViews": 7,
+"activeUsers": 4
+},
+{
+"pagePath": "/kukan/osaki-shinagawa/",
 "screenPageViews": 7,
 "activeUsers": 6
 },
@@ -55,19 +70,9 @@
 "activeUsers": 5
 },
 {
-"pagePath": "/kukan/kanda-akihabara/",
-"screenPageViews": 6,
-"activeUsers": 3
-},
-{
 "pagePath": "/kukan/nippori-nishi-nippori/",
 "screenPageViews": 6,
 "activeUsers": 4
-},
-{
-"pagePath": "/kukan/osaki-shinagawa/",
-"screenPageViews": 6,
-"activeUsers": 5
 },
 {
 "pagePath": "/kukan/shibuya-ebisu/",
@@ -85,9 +90,9 @@
 "activeUsers": 3
 },
 {
-"pagePath": "/yanaka-shichifukujin/",
-"screenPageViews": 6,
-"activeUsers": 2
+"pagePath": "/bairinzaka-ume/",
+"screenPageViews": 5,
+"activeUsers": 4
 },
 {
 "pagePath": "/checker/",
@@ -100,9 +105,14 @@
 "activeUsers": 5
 },
 {
-"pagePath": "/bairinzaka-ume/",
-"screenPageViews": 4,
-"activeUsers": 3
+"pagePath": "/minato-shichifukujin/",
+"screenPageViews": 5,
+"activeUsers": 4
+},
+{
+"pagePath": "/tokai-shichifukujin/",
+"screenPageViews": 5,
+"activeUsers": 4
 },
 {
 "pagePath": "/kotsu/",
@@ -121,6 +131,11 @@
 },
 {
 "pagePath": "/kukan/tabata-komagome/",
+"screenPageViews": 4,
+"activeUsers": 3
+},
+{
+"pagePath": "/nihonbashi-shichifukujin/",
 "screenPageViews": 4,
 "activeUsers": 3
 },
@@ -150,11 +165,6 @@
 "activeUsers": 3
 },
 {
-"pagePath": "/nihonbashi-shichifukujin/",
-"screenPageViews": 3,
-"activeUsers": 3
-},
-{
 "pagePath": "/about/",
 "screenPageViews": 2,
 "activeUsers": 2
@@ -168,6 +178,16 @@
 "pagePath": "/ebara-jinja-kanhizakura/",
 "screenPageViews": 2,
 "activeUsers": 2
+},
+{
+"pagePath": "/hatsumode-kanda-nezu/",
+"screenPageViews": 2,
+"activeUsers": 2
+},
+{
+"pagePath": "/kisetsu/",
+"screenPageViews": 2,
+"activeUsers": 1
 },
 {
 "pagePath": "/kukan/ebisu-meguro/",
@@ -220,7 +240,12 @@
 "activeUsers": 2
 },
 {
-"pagePath": "/minato-shichifukujin/",
+"pagePath": "/shinjuku-yamanote-shichifukujin/",
+"screenPageViews": 2,
+"activeUsers": 2
+},
+{
+"pagePath": "/sumida-shichifukujin/",
 "screenPageViews": 2,
 "activeUsers": 2
 },
@@ -231,11 +256,6 @@
 },
 {
 "pagePath": "/c/yamanote/",
-"screenPageViews": 1,
-"activeUsers": 1
-},
-{
-"pagePath": "/hatsumode-kanda-nezu/",
 "screenPageViews": 1,
 "activeUsers": 1
 },
@@ -270,22 +290,17 @@
 "activeUsers": 1
 },
 {
+"pagePath": "/meguro-yamanote-shichifukujin/",
+"screenPageViews": 1,
+"activeUsers": 1
+},
+{
 "pagePath": "/nenmatsu-nenshi-sanpo/",
 "screenPageViews": 1,
 "activeUsers": 1
 },
 {
-"pagePath": "/shinjuku-yamanote-shichifukujin/",
-"screenPageViews": 1,
-"activeUsers": 1
-},
-{
 "pagePath": "/shogatsu-teien-komagome/",
-"screenPageViews": 1,
-"activeUsers": 1
-},
-{
-"pagePath": "/tokai-shichifukujin/",
 "screenPageViews": 1,
 "activeUsers": 1
 }

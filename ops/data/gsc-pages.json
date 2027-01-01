@@ -1,100 +1,107 @@
 {
-"fetched_at": "2026-12-31T21:18:39+00:00",
+"fetched_at": "2027-01-01T00:56:23+00:00",
 "gsc_range": [
-"2026-12-02",
-"2026-12-29"
+"2026-12-03",
+"2026-12-30"
 ],
 "rows": [
 {
 "page": "https://walk.terasu.jpn.com/",
-"clicks": 16,
-"impressions": 899,
-"ctr": 0.0178,
-"position": 9.1
+"clicks": 18,
+"impressions": 963,
+"ctr": 0.0187,
+"position": 9.2
 },
 {
 "page": "https://walk.terasu.jpn.com/shichifukujin-tokyo/",
-"clicks": 9,
-"impressions": 60,
-"ctr": 0.15,
-"position": 7.5
+"clicks": 15,
+"impressions": 115,
+"ctr": 0.1304,
+"position": 11.8
+},
+{
+"page": "https://walk.terasu.jpn.com/ippan-sanga-2027/",
+"clicks": 8,
+"impressions": 191,
+"ctr": 0.0419,
+"position": 7.3
 },
 {
 "page": "https://walk.terasu.jpn.com/taito-shichifukujin-kurabe/",
 "clicks": 4,
-"impressions": 83,
-"ctr": 0.0482,
-"position": 8.1
-},
-{
-"page": "https://walk.terasu.jpn.com/ippan-sanga-2027/",
-"clicks": 3,
-"impressions": 53,
-"ctr": 0.0566,
-"position": 7.1
+"impressions": 110,
+"ctr": 0.0364,
+"position": 8.6
 },
 {
 "page": "https://walk.terasu.jpn.com/bairinzaka-ume/",
-"clicks": 2,
-"impressions": 34,
-"ctr": 0.0588,
-"position": 6.7
+"clicks": 3,
+"impressions": 46,
+"ctr": 0.0652,
+"position": 7.4
 },
 {
 "page": "https://walk.terasu.jpn.com/kukan/osaki-shinagawa/",
 "clicks": 2,
-"impressions": 427,
-"ctr": 0.0047,
+"impressions": 445,
+"ctr": 0.0045,
 "position": 6.4
+},
+{
+"page": "https://walk.terasu.jpn.com/minato-shichifukujin/",
+"clicks": 2,
+"impressions": 49,
+"ctr": 0.0408,
+"position": 8.4
+},
+{
+"page": "https://walk.terasu.jpn.com/tokai-shichifukujin/",
+"clicks": 2,
+"impressions": 14,
+"ctr": 0.1429,
+"position": 6.3
 },
 {
 "page": "https://walk.terasu.jpn.com/c/tokyo-sanpo/",
 "clicks": 1,
-"impressions": 20,
-"ctr": 0.05,
-"position": 20.9
+"impressions": 25,
+"ctr": 0.04,
+"position": 18.2
 },
 {
 "page": "https://walk.terasu.jpn.com/ebara-jinja-kanhizakura/",
 "clicks": 1,
-"impressions": 8,
-"ctr": 0.125,
-"position": 4.9
+"impressions": 9,
+"ctr": 0.1111,
+"position": 4.6
 },
 {
 "page": "https://walk.terasu.jpn.com/nihonbashi-shichifukujin/",
 "clicks": 1,
-"impressions": 45,
-"ctr": 0.0222,
-"position": 11.9
+"impressions": 60,
+"ctr": 0.0167,
+"position": 10.9
 },
 {
 "page": "https://walk.terasu.jpn.com/kukan/komagome-sugamo/",
 "clicks": 0,
-"impressions": 180,
+"impressions": 182,
 "ctr": 0,
 "position": 7.1
 },
 {
 "page": "https://walk.terasu.jpn.com/kukan/nippori-nishi-nippori/",
 "clicks": 0,
-"impressions": 351,
+"impressions": 366,
 "ctr": 0,
-"position": 7.4
-},
-{
-"page": "https://walk.terasu.jpn.com/minato-shichifukujin/",
-"clicks": 0,
-"impressions": 22,
-"ctr": 0,
-"position": 6.5
+"position": 7.5
 },
 {
 "page": "https://walk.terasu.jpn.com/sitemap/",
 "clicks": 0,
-"impressions": 8,
+"impressions": 9,
 "ctr": 0,
-"position": 7.5
+"position": 7.4
 }
 ]
 }
