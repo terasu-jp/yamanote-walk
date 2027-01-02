@@ -1,8 +1,8 @@
 {
-"fetched_at": "2027-01-01T21:18:29+00:00",
+"fetched_at": "2027-01-02T00:55:58+00:00",
 "gsc_range": [
-"2026-12-03",
-"2026-12-30"
+"2026-12-04",
+"2026-12-31"
 ],
 "rows": [
 {
@@ -16,10 +16,18 @@
 {
 "query": "大崎駅から品川駅 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/osaki-shinagawa/",
-"clicks": 1,
-"impressions": 43,
-"ctr": 0.0233,
+"clicks": 2,
+"impressions": 46,
+"ctr": 0.0435,
 "position": 5.4
+},
+{
+"query": "一般参賀 入口",
+"page": "https://walk.terasu.jpn.com/ippan-sanga-2027/",
+"clicks": 1,
+"impressions": 8,
+"ctr": 0.125,
+"position": 6.2
 },
 {
 "query": "山手線 ウォーキング マップ",
@@ -33,9 +41,9 @@
 "query": "港七福神めぐり",
 "page": "https://walk.terasu.jpn.com/minato-shichifukujin/",
 "clicks": 1,
-"impressions": 1,
-"ctr": 1,
-"position": 14
+"impressions": 2,
+"ctr": 0.5,
+"position": 14.5
 },
 {
 "query": "0.6km 徒歩何分",
@@ -44,6 +52,14 @@
 "impressions": 1,
 "ctr": 0,
 "position": 6
+},
+{
+"query": "0.6キロ 徒歩何分",
+"page": "https://walk.terasu.jpn.com/kukan/nippori-nishi-nippori/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 9
 },
 {
 "query": "jr 運休",
@@ -62,10 +78,42 @@
 "position": 3
 },
 {
-"query": "一般参賀 最寄り駅",
+"query": "ウォーキング 東京",
+"page": "https://walk.terasu.jpn.com/c/tokyo-sanpo/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 6
+},
+{
+"query": "一丁目です",
+"page": "https://walk.terasu.jpn.com/nihonbashi-shichifukujin/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 14
+},
+{
+"query": "一般参賀 2027 何時 から並ぶ",
 "page": "https://walk.terasu.jpn.com/ippan-sanga-2027/",
 "clicks": 0,
 "impressions": 1,
+"ctr": 0,
+"position": 27
+},
+{
+"query": "一般参賀 どこから入る",
+"page": "https://walk.terasu.jpn.com/ippan-sanga-2027/",
+"clicks": 0,
+"impressions": 2,
+"ctr": 0,
+"position": 10
+},
+{
+"query": "一般参賀 最寄り駅",
+"page": "https://walk.terasu.jpn.com/ippan-sanga-2027/",
+"clicks": 0,
+"impressions": 2,
 "ctr": 0,
 "position": 11
 },
@@ -86,12 +134,20 @@
 "position": 95
 },
 {
+"query": "七福神めぐり",
+"page": "https://walk.terasu.jpn.com/shichifukujin-tokyo/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 20
+},
+{
 "query": "下谷 七福神 巡り 2027",
 "page": "https://walk.terasu.jpn.com/taito-shichifukujin-kurabe/",
 "clicks": 0,
-"impressions": 10,
+"impressions": 16,
 "ctr": 0,
-"position": 9.2
+"position": 9.7
 },
 {
 "query": "下谷七福神 2027",
@@ -105,9 +161,9 @@
 "query": "下谷七福神巡り 2027",
 "page": "https://walk.terasu.jpn.com/taito-shichifukujin-kurabe/",
 "clicks": 0,
-"impressions": 5,
+"impressions": 15,
 "ctr": 0,
-"position": 10.2
+"position": 10.5
 },
 {
 "query": "他のオススメ",
@@ -126,20 +182,92 @@
 "position": 28
 },
 {
+"query": "初詣 はしご",
+"page": "https://walk.terasu.jpn.com/hatsumode-kanda-nezu/",
+"clicks": 0,
+"impressions": 19,
+"ctr": 0,
+"position": 9.8
+},
+{
+"query": "初詣 ハシゴ",
+"page": "https://walk.terasu.jpn.com/hatsumode-kanda-nezu/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 11
+},
+{
 "query": "初詣 皇居",
 "page": "https://walk.terasu.jpn.com/ippan-sanga-2027/",
 "clicks": 0,
+"impressions": 5,
+"ctr": 0,
+"position": 8.8
+},
+{
+"query": "初詣 神社 はしご",
+"page": "https://walk.terasu.jpn.com/hatsumode-kanda-nezu/",
+"clicks": 0,
+"impressions": 7,
+"ctr": 0,
+"position": 10.1
+},
+{
+"query": "初詣 神社はしご",
+"page": "https://walk.terasu.jpn.com/hatsumode-kanda-nezu/",
+"clicks": 0,
 "impressions": 2,
 "ctr": 0,
-"position": 8
+"position": 10.5
+},
+{
+"query": "初詣のはしご",
+"page": "https://walk.terasu.jpn.com/hatsumode-kanda-nezu/",
+"clicks": 0,
+"impressions": 10,
+"ctr": 0,
+"position": 10.5
+},
+{
+"query": "初詣はしご",
+"page": "https://walk.terasu.jpn.com/hatsumode-kanda-nezu/",
+"clicks": 0,
+"impressions": 3,
+"ctr": 0,
+"position": 10
+},
+{
+"query": "初詣神社はしご",
+"page": "https://walk.terasu.jpn.com/hatsumode-kanda-nezu/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 11
+},
+{
+"query": "千住 七福神 巡り 2027",
+"page": "https://walk.terasu.jpn.com/shichifukujin-tokyo/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 30
 },
 {
 "query": "台東区 七福神巡り",
 "page": "https://walk.terasu.jpn.com/taito-shichifukujin-kurabe/",
 "clicks": 0,
-"impressions": 9,
+"impressions": 16,
 "ctr": 0,
 "position": 8.1
+},
+{
+"query": "台東区七福神巡り",
+"page": "https://walk.terasu.jpn.com/taito-shichifukujin-kurabe/",
+"clicks": 0,
+"impressions": 4,
+"ctr": 0,
+"position": 8.2
 },
 {
 "query": "品川 大崎 徒歩",
@@ -169,7 +297,7 @@
 "query": "品川駅から大崎駅 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/osaki-shinagawa/",
 "clicks": 0,
-"impressions": 38,
+"impressions": 39,
 "ctr": 0,
 "position": 8.2
 },
@@ -177,9 +305,9 @@
 "query": "大崎 品川 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/osaki-shinagawa/",
 "clicks": 0,
-"impressions": 19,
+"impressions": 20,
 "ctr": 0,
-"position": 6.1
+"position": 6.2
 },
 {
 "query": "大崎から品川 徒歩",
@@ -193,9 +321,17 @@
 "query": "大崎駅 品川駅 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/osaki-shinagawa/",
 "clicks": 0,
-"impressions": 7,
+"impressions": 8,
 "ctr": 0,
 "position": 5.9
+},
+{
+"query": "大手町 初詣",
+"page": "https://walk.terasu.jpn.com/ippan-sanga-2027/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 12
 },
 {
 "query": "山手 線 一周 何 駅",
@@ -390,6 +526,14 @@
 "position": 11.3
 },
 {
+"query": "山手線一周 何時から",
+"page": "https://walk.terasu.jpn.com/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 10
+},
+{
 "query": "山手線一周 何時間 徒歩",
 "page": "https://walk.terasu.jpn.com/",
 "clicks": 0,
@@ -486,6 +630,14 @@
 "position": 11
 },
 {
+"query": "山手線一周 東京駅から",
+"page": "https://walk.terasu.jpn.com/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 10
+},
+{
 "query": "山手線一周 歩き",
 "page": "https://walk.terasu.jpn.com/",
 "clicks": 0,
@@ -545,9 +697,9 @@
 "query": "山手線一周マップ",
 "page": "https://walk.terasu.jpn.com/",
 "clicks": 0,
-"impressions": 7,
+"impressions": 9,
 "ctr": 0,
-"position": 11
+"position": 10.8
 },
 {
 "query": "山手線一周歩いたら何時間",
@@ -593,17 +745,25 @@
 "query": "巣鴨から駒込 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/komagome-sugamo/",
 "clicks": 0,
-"impressions": 13,
+"impressions": 14,
 "ctr": 0,
-"position": 8.2
+"position": 8.4
 },
 {
 "query": "巣鴨駅から駒込駅 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/komagome-sugamo/",
 "clicks": 0,
-"impressions": 13,
+"impressions": 14,
 "ctr": 0,
-"position": 7.8
+"position": 8.1
+},
+{
+"query": "御茶ノ水 初詣",
+"page": "https://walk.terasu.jpn.com/hatsumode-kanda-nezu/",
+"clicks": 0,
+"impressions": 3,
+"ctr": 0,
+"position": 12
 },
 {
 "query": "散歩 東京",
@@ -614,20 +774,52 @@
 "position": 93
 },
 {
+"query": "新宿 山手 七福神",
+"page": "https://walk.terasu.jpn.com/shinjuku-yamanote-shichifukujin/",
+"clicks": 0,
+"impressions": 4,
+"ctr": 0,
+"position": 9
+},
+{
+"query": "新宿山手七福神",
+"page": "https://walk.terasu.jpn.com/shinjuku-yamanote-shichifukujin/",
+"clicks": 0,
+"impressions": 5,
+"ctr": 0,
+"position": 10.8
+},
+{
+"query": "新年 祝賀 の 儀 2027",
+"page": "https://walk.terasu.jpn.com/ippan-sanga-2027/",
+"clicks": 0,
+"impressions": 10,
+"ctr": 0,
+"position": 9.4
+},
+{
 "query": "新年祝賀の儀 2027",
 "page": "https://walk.terasu.jpn.com/ippan-sanga-2027/",
 "clicks": 0,
+"impressions": 18,
+"ctr": 0,
+"position": 7.8
+},
+{
+"query": "日暮里",
+"page": "https://walk.terasu.jpn.com/kukan/nippori-nishi-nippori/",
+"clicks": 0,
 "impressions": 1,
 "ctr": 0,
-"position": 6
+"position": 23
 },
 {
 "query": "日暮里 から西日暮里 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/nippori-nishi-nippori/",
 "clicks": 0,
-"impressions": 12,
+"impressions": 13,
 "ctr": 0,
-"position": 7.1
+"position": 7.2
 },
 {
 "query": "日暮里 西日暮里",
@@ -641,17 +833,17 @@
 "query": "日暮里 西日暮里 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/nippori-nishi-nippori/",
 "clicks": 0,
-"impressions": 3,
+"impressions": 4,
 "ctr": 0,
-"position": 10.3
+"position": 10
 },
 {
 "query": "日暮里 西日暮里 距離",
 "page": "https://walk.terasu.jpn.com/kukan/nippori-nishi-nippori/",
 "clicks": 0,
-"impressions": 27,
+"impressions": 29,
 "ctr": 0,
-"position": 6.5
+"position": 6.7
 },
 {
 "query": "日暮里から西日暮里",
@@ -665,7 +857,7 @@
 "query": "日暮里から西日暮里 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/nippori-nishi-nippori/",
 "clicks": 0,
-"impressions": 33,
+"impressions": 35,
 "ctr": 0,
 "position": 6.9
 },
@@ -721,7 +913,7 @@
 "query": "日暮里駅から西日暮里駅 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/nippori-nishi-nippori/",
 "clicks": 0,
-"impressions": 12,
+"impressions": 13,
 "ctr": 0,
 "position": 5.2
 },
@@ -732,6 +924,14 @@
 "impressions": 1,
 "ctr": 0,
 "position": 100
+},
+{
+"query": "日本橋 七福神めぐり",
+"page": "https://walk.terasu.jpn.com/nihonbashi-shichifukujin/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 94
 },
 {
 "query": "日本橋七福神 ルート",
@@ -753,9 +953,9 @@
 "query": "東京 七福神 巡り 人形",
 "page": "https://walk.terasu.jpn.com/nihonbashi-shichifukujin/",
 "clicks": 0,
-"impressions": 2,
+"impressions": 3,
 "ctr": 0,
-"position": 9.5
+"position": 9.3
 },
 {
 "query": "東京 七福神 巡り 通年",
@@ -772,6 +972,14 @@
 "impressions": 2,
 "ctr": 0,
 "position": 92
+},
+{
+"query": "東京では？",
+"page": "https://walk.terasu.jpn.com/shichifukujin-tokyo/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 4
 },
 {
 "query": "東京七福神巡り2027",
@@ -796,6 +1004,38 @@
 "impressions": 2,
 "ctr": 0,
 "position": 5
+},
+{
+"query": "東京駅から山手線一周",
+"page": "https://walk.terasu.jpn.com/",
+"clicks": 0,
+"impressions": 2,
+"ctr": 0,
+"position": 10
+},
+{
+"query": "東京駅丸の内出口",
+"page": "https://walk.terasu.jpn.com/ippan-sanga-2027/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 12
+},
+{
+"query": "柴又七福神巡り 2027",
+"page": "https://walk.terasu.jpn.com/shichifukujin-tokyo/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 24
+},
+{
+"query": "根津神社 初詣",
+"page": "https://walk.terasu.jpn.com/hatsumode-kanda-nezu/",
+"clicks": 0,
+"impressions": 2,
+"ctr": 0,
+"position": 19
 },
 {
 "query": "梅林坂",
@@ -830,12 +1070,44 @@
 "position": 24
 },
 {
+"query": "港区七福神巡り",
+"page": "https://walk.terasu.jpn.com/minato-shichifukujin/",
+"clicks": 0,
+"impressions": 2,
+"ctr": 0,
+"position": 8.5
+},
+{
+"query": "湯島天神 御茶ノ水 徒歩",
+"page": "https://walk.terasu.jpn.com/hatsumode-kanda-nezu/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 9
+},
+{
 "query": "皇居 初詣",
 "page": "https://walk.terasu.jpn.com/ippan-sanga-2027/",
 "clicks": 0,
-"impressions": 8,
+"impressions": 24,
 "ctr": 0,
 "position": 9.2
+},
+{
+"query": "皇居 最寄り駅 山手線",
+"page": "https://walk.terasu.jpn.com/ippan-sanga-2027/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 21
+},
+{
+"query": "皇居 梅",
+"page": "https://walk.terasu.jpn.com/bairinzaka-ume/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 10
 },
 {
 "query": "神田明神 七福神",
@@ -849,15 +1121,15 @@
 "query": "神田駅から小網神社",
 "page": "https://walk.terasu.jpn.com/nihonbashi-shichifukujin/",
 "clicks": 0,
-"impressions": 2,
+"impressions": 3,
 "ctr": 0,
-"position": 11
+"position": 10.7
 },
 {
 "query": "西日暮里 日暮里 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/nippori-nishi-nippori/",
 "clicks": 0,
-"impressions": 5,
+"impressions": 6,
 "ctr": 0,
 "position": 9.8
 },
@@ -865,9 +1137,9 @@
 "query": "西日暮里 日暮里 距離",
 "page": "https://walk.terasu.jpn.com/kukan/nippori-nishi-nippori/",
 "clicks": 0,
-"impressions": 8,
+"impressions": 9,
 "ctr": 0,
-"position": 9.1
+"position": 9.2
 },
 {
 "query": "西日暮里から日暮里 徒歩",
@@ -892,6 +1164,22 @@
 "impressions": 3,
 "ctr": 0,
 "position": 10.7
+},
+{
+"query": "谷中 七福神 巡り 2027",
+"page": "https://walk.terasu.jpn.com/taito-shichifukujin-kurabe/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 31
+},
+{
+"query": "近くの七福神めぐり",
+"page": "https://walk.terasu.jpn.com/taito-shichifukujin-kurabe/",
+"clicks": 0,
+"impressions": 1,
+"ctr": 0,
+"position": 8
 },
 {
 "query": "都内 散歩 コース",
@@ -929,7 +1217,7 @@
 "query": "駒込から巣鴨 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/komagome-sugamo/",
 "clicks": 0,
-"impressions": 17,
+"impressions": 18,
 "ctr": 0,
 "position": 6.4
 },
@@ -953,9 +1241,9 @@
 "query": "駒込駅から巣鴨駅 徒歩",
 "page": "https://walk.terasu.jpn.com/kukan/komagome-sugamo/",
 "clicks": 0,
-"impressions": 19,
+"impressions": 24,
 "ctr": 0,
-"position": 7.4
+"position": 7.5
 }
 ]
 }
